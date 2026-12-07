@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ScaniFlora — QR-Based Botanical Discovery Platform</title>
+
+  <!-- Site Favicon using logo.png -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Fraunces (Serif), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- QR Code Generator & Real-Time jsQR Scanner Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sf: {
+              black: '#1C1C1C',   /* Very dark gray (mostly black) */
+              dark: '#0D4829',    /* Very dark cyan / forest green */
+              mid: '#3B9862',     /* Dark moderate lime green */
+              light: '#78C090',   /* Slightly desaturated cyan / mint */
+              cream: '#F6F8F5',   /* Soft botanical paper background */
+              tint: '#E7F3EB'     /* Light foliage surface tint */
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <script>
+    /* Define vector logo fallback in <head> so img onerror never fires before body scripts parse */
+    window.generateExactScaniFloraLogoSVG = function(options = {}) {
+      const { highlight = null, includeWordmark = false } = options;
+      const dim = (part) => (highlight && highlight !== part ? 'opacity="0.20"' : 'opacity="1"');
+
+      return `
+        <svg viewBox="0 0 ${includeWordmark ? '240 318' : '240 268'}" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+          <g ${dim('frame')}>
+            <path d="M52 74 V33 C52 18.5 63.5 7 78 7 H162 C176.5 7 188 18.5 188 33 V74 H182.5 V42 H57.5 V74 Z" fill="#1C1C1C"/>
+            <rect x="49.5" y="63" width="2.5" height="9.5" rx="1.2" fill="#1C1C1C"/>
+            <circle cx="120" cy="17" r="2.1" fill="#FFFFFF"/>
+            <circle cx="93" cy="26.8" r="3.2" fill="#FFFFFF"/>
+            <rect x="104" y="25.2" width="32" height="3.2" rx="1.6" fill="#FFFFFF"/>
+            <path d="M52 193 V234 C52 248.5 63.5 260 78 260 H162 C176.5 260 188 248.5 188 234 V193 H182.5 V224 H57.5 V193 Z" fill="#1C1C1C"/>
+            <circle cx="120" cy="241.5" r="11.5" fill="#FFFFFF"/>
+          </g>
+          <g ${dim('reticle')}>
+            <path d="M56.5 108 V81 C56.5 72.5 63.5 65.5 72 65.5 H103" fill="none" stroke="#1C1C1C" stroke-width="5" stroke-linecap="butt"/>
+            <path d="M183.5 151 V178 C183.5 186.5 176.5 193.5 168 193.5 H137" fill="none" stroke="#1C1C1C" stroke-width="5" stroke-linecap="butt"/>
+          </g>
+          <g ${dim('canopy')}>
+            <rect x="92" y="89" width="15" height="15" fill="none" stroke="#0D4829" stroke-width="2.6"/>
+            <rect x="96" y="93" width="7" height="7" fill="#0D4829"/>
+            <rect x="133" y="89" width="15" height="15" fill="none" stroke="#0D4829" stroke-width="2.6"/>
+            <rect x="137" y="93" width="7" height="7" fill="#0D4829"/>
+            <rect x="92" y="130" width="15" height="15" fill="none" stroke="#0D4829" stroke-width="2.6"/>
+            <rect x="96" y="134" width="7" height="7" fill="#0D4829"/>
+            <g fill="#0D4829">
+              <rect x="110" y="88" width="3" height="6"/><rect x="116" y="88" width="3" height="3"/><rect x="122" y="88" width="3" height="6"/><rect x="127" y="88" width="3" height="3"/>
+              <rect x="113" y="91" width="3" height="6"/><rect x="119" y="94" width="6" height="3"/><rect x="127" y="94" width="3" height="6"/>
+              <rect x="110" y="97" width="6" height="3"/><rect x="116" y="100" width="6" height="4"/><rect x="125" y="100" width="5" height="3"/>
+              <rect x="110" y="103" width="3" height="4"/><rect x="122" y="103" width="3" height="6"/>
+              <rect x="91" y="107" width="6" height="3"/><rect x="100" y="107" width="4" height="6"/><rect x="107" y="107" width="6" height="3"/>
+              <rect x="115" y="107" width="5" height="5"/><rect x="125" y="107" width="5" height="4"/><rect x="133" y="107" width="6" height="3"/><rect x="142" y="107" width="6" height="4"/>
+              <rect x="91" y="112" width="4" height="6"/><rect x="97" y="113" width="3" height="5"/><rect x="104" y="113" width="6" height="4"/>
+              <rect x="112" y="112" width="4" height="6"/><rect x="118" y="113" width="6" height="4"/><rect x="127" y="113" width="4" height="6"/>
+              <rect x="134" y="112" width="5" height="5"/><rect x="141" y="113" width="7" height="4"/>
+              <rect x="91" y="120" width="7" height="4"/><rect x="101" y="119" width="5" height="6"/><rect x="109" y="119" width="5" height="4"/>
+              <rect x="116" y="119" width="8" height="5"/><rect x="126" y="120" width="4" height="5"/><rect x="132" y="119" width="7" height="4"/><rect x="142" y="119" width="6" height="6"/>
+              <rect x="95" y="125" width="5" height="3"/><rect x="103" y="125" width="4" height="3"/><rect x="111" y="125" width="4" height="6"/>
+              <rect x="118" y="125" width="5" height="4"/><rect x="125" y="126" width="6" height="4"/><rect x="134" y="125" width="6" height="4"/><rect x="143" y="126" width="5" height="4"/>
+              <rect x="110" y="132" width="4" height="6"/><rect x="116" y="130" width="6" height="4"/><rect x="124" y="132" width="4" height="7"/>
+              <rect x="130" y="131" width="9" height="9" fill="none" stroke="#0D4829" stroke-width="2.2"/>
+              <rect x="133" y="134" width="3" height="3"/>
+              <rect x="142" y="131" width="6" height="5"/><rect x="141" y="138" width="7" height="3"/>
+              <rect x="110" y="140" width="6" height="5"/><rect x="118" y="136" width="4" height="9"/><rect x="124" y="141" width="7" height="4"/>
+              <rect x="133" y="142" width="7" height="3"/><rect x="142" y="142" width="6" height="3"/>
+            </g>
+            <path d="M121 63 C115 71 115 79 120 85 C126 79 126 71 121 63 Z" fill="#3B9862"/>
+            <path d="M108 69 C106 75 108 82 113 85 C116 79 113 73 108 69 Z" fill="#78C090"/>
+            <path d="M133 69 C135 75 133 82 128 85 C125 79 128 73 133 69 Z" fill="#78C090"/>
+            <path d="M97 74 C96 80 99 86 105 87 C107 81 103 76 97 74 Z" fill="#3B9862"/>
+            <path d="M143 74 C144 80 141 86 135 87 C133 81 137 76 143 74 Z" fill="#3B9862"/>
+            <path d="M88 81 C88 85 91 88 96 88 C96 83 93 81 88 81 Z" fill="#78C090"/>
+            <path d="M152 81 C152 85 149 88 144 88 C144 83 147 81 152 81 Z" fill="#78C090"/>
+            <path d="M77 84 C77 92 83 96 90 95 C90 88 84 84 77 84 Z" fill="#0D4829"/>
+            <path d="M68 95 C71 101 77 103 83 101 C81 95 75 93 68 95 Z" fill="#3B9862"/>
+            <path d="M81 98 C83 103 87 105 92 104 C91 99 86 97 81 98 Z" fill="#3B9862"/>
+            <path d="M65 107 C69 113 76 114 81 110 C78 104 71 104 65 107 Z" fill="#78C090"/>
+            <path d="M77 112 C81 117 87 118 93 114 C89 109 82 109 77 112 Z" fill="#3B9862"/>
+            <path d="M61 119 C67 126 76 127 83 122 C78 115 69 115 61 119 Z" fill="#0D4829"/>
+            <path d="M76 125 C80 131 87 132 93 128 C89 122 82 122 76 125 Z" fill="#0D4829"/>
+            <path d="M68 134 C73 139 80 139 85 134 C81 129 74 130 68 134 Z" fill="#3B9862"/>
+            <path d="M73 144 C78 147 85 146 89 141 C84 137 77 139 73 144 Z" fill="#0D4829"/>
+            <path d="M81 152 C86 154 92 152 95 147 C90 144 84 147 81 152 Z" fill="#0D4829"/>
+            <path d="M90 158 C94 159 99 156 101 151 C96 149 92 153 90 158 Z" fill="#0D4829"/>
+            <path d="M163 84 C163 92 157 96 150 95 C150 88 156 84 163 84 Z" fill="#0D4829"/>
+            <path d="M172 95 C169 101 163 103 157 101 C159 95 165 93 172 95 Z" fill="#3B9862"/>
+            <path d="M159 98 C157 103 153 105 148 104 C149 99 154 97 159 98 Z" fill="#3B9862"/>
+            <path d="M175 107 C171 113 164 114 159 110 C162 104 169 104 175 107 Z" fill="#78C090"/>
+            <path d="M163 112 C159 117 153 118 147 114 C151 109 158 109 163 112 Z" fill="#3B9862"/>
+            <path d="M179 119 C173 126 164 127 157 122 C162 115 171 115 179 119 Z" fill="#3B9862"/>
+            <path d="M164 125 C160 131 153 132 147 128 C151 122 158 122 164 125 Z" fill="#0D4829"/>
+            <path d="M172 134 C167 139 160 139 155 134 C159 129 166 130 172 134 Z" fill="#3B9862"/>
+            <path d="M167 144 C162 147 155 146 151 141 C156 137 163 139 167 144 Z" fill="#0D4829"/>
+            <path d="M159 152 C154 154 148 152 145 147 C150 144 156 147 159 152 Z" fill="#0D4829"/>
+            <path d="M150 158 C146 159 141 156 139 151 C144 149 148 153 150 158 Z" fill="#0D4829"/>
+          </g>
+          <g ${dim('trunk')}>
+            <path d="M95 145 C100 147 104 150 106 154 C102 153 98 149 95 145 Z" fill="#0D4829"/>
+            <path d="M74 189 C91 183 107 183 113 176 C119 168 100 161 102 151 C104 143 118 141 138 146 C123 146 113 148 113 154 C113 161 132 166 125 177 C120 185 102 187 74 189 Z" fill="#0D4829"/>
+            <path d="M88 192 C98 188 106 186 112 182 C107 188 99 191 88 192 Z" fill="#0D4829"/>
+            <path d="M118 149 C128 147 138 150 146 144 C139 151 128 151 122 156 C118 159 135 165 132 175 C130 182 143 184 160 189 C141 186 129 184 123 178 C128 169 112 162 118 149 Z" fill="#3B9862"/>
+            <path d="M127 182 C134 186 142 189 150 192 C139 190 132 187 127 182 Z" fill="#3B9862"/>
+          </g>
+        </svg>
+      `;
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #092616;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1C1C1C;
+    }
+
+    /* Hide scrollbars while preserving smooth touch scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Phone Shell Frame on Desktop vs Edge-to-Edge on Mobile */
+    .app-outer-stage {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 20% 20%, #145934 0%, #072213 65%, #04140B 100%);
+    }
+
+    .phone-frame-mode {
+      width: 100%;
+      max-width: 412px;
+      height: calc(100dvh - 64px);
+      max-height: 860px;
+      margin-top: 42px;
+      border-radius: 44px;
+      border: 10px solid #1C1C1C;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+      background: #F6F8F5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fullscreen-mobile-mode {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      margin-top: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .phone-frame-mode {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin-top: 0;
+        border-radius: 0;
+        border: none;
+      }
+      .desktop-toolbar {
+        display: none !important;
+      }
+    }
+
+    /* Animated QR Scanner Laser */
+    @keyframes scanLaser {
+      0% { top: 10%; opacity: 0.9; }
+      50% { top: 86%; opacity: 1; }
+      100% { top: 10%; opacity: 0.9; }
+    }
+    .laser-line {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #78C090, #3B9862, #78C090, transparent);
+      box-shadow: 0 0 14px 3px rgba(120, 192, 144, 0.85);
+      border-radius: 999px;
+      animation: scanLaser 2.4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Slide-up Sheet Transition */
+    .sheet-backdrop {
+      transition: opacity 0.28s ease;
+    }
+    .sheet-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Print QR Plaque helper */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-qr-plaque, #printable-qr-plaque * {
+        visibility: visible;
+      }
+      #printable-qr-plaque {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 340px;
+        height: 440px;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       DESKTOP VIEWPORT BAR (Hidden on mobile phones)
+       ========================================================= -->
+  <div class="desktop-toolbar fixed top-2 left-1/2 -translate-x-1/2 z-50 bg-sf-black/90 backdrop-blur-md text-white px-4 py-1.5 rounded-full border border-white/15 shadow-lg flex items-center gap-3 text-xs whitespace-nowrap">
+    <span class="font-bold text-sf-light flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-sf-mid animate-pulse"></span>
+      ScaniFlora App
+    </span>
+    <span class="text-white/25">|</span>
+    <button onclick="toggleViewportFit()" id="viewport-fit-btn" class="font-semibold hover:text-sf-light transition">
+      Fit Mode: Phone Frame (412px)
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN PHONE APPLICATION SHELL
+       ========================================================= -->
+  <div class="app-outer-stage">
+    <div id="phone-app-shell" class="phone-frame-mode">
+
+      <!-- =======================================================
+           1. LAUNCH SPLASH SCREEN OVERLAY
+           ======================================================= -->
+      <div id="splash-screen" class="absolute inset-0 z-50 bg-gradient-to-b from-[#092C19] via-[#0D4829] to-[#072314] text-white flex flex-col items-center justify-between p-6 select-none transition-opacity duration-300">
+        <div class="w-full flex items-center justify-between text-[11px] text-sf-light/80 font-mono">
+          <span>SCANIFLORA v2.5</span>
+          <span>39 SPECIES • GLOBAL DB</span>
+        </div>
+
+        <div class="flex flex-col items-center text-center my-auto max-w-xs">
+          <!-- ScaniFlora Logo Card -->
+          <div class="w-40 h-44 bg-white rounded-[32px] p-3 shadow-2xl border-4 border-sf-light/30 flex items-center justify-center mb-5 overflow-hidden">
+            <div id="splash-logo-slot" class="w-full h-full flex items-center justify-center overflow-hidden">
+              <img src="logo.png" alt="ScaniFlora Logo" class="w-full h-full object-contain" onerror="this.outerHTML=generateExactScaniFloraLogoSVG({ includeWordmark: false })" />
+            </div>
+          </div>
+
+          <!-- Global Platform Pill Badge -->
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sf-mid/25 border border-sf-light/40 text-sf-light text-[11px] font-semibold mb-3">
+            <span>QR-Based Botanical Discovery Platform</span>
+          </div>
+
+          <h1 class="text-3xl font-extrabold tracking-tight">
+            <span class="text-white">Scani</span><span class="text-sf-light">Flora</span>
+          </h1>
+          <p class="text-sm text-sf-light/95 font-medium mt-1.5 leading-snug">
+            "Every tree has a story. We just gave it a QR code."
+          </p>
+          <p class="text-xs text-white/70 mt-2.5 leading-relaxed">
+            Scan any tree's QR tag to unlock its common name, scientific taxonomy, habitat, conservation status, and ecological story.
+          </p>
+        </div>
+
+        <div class="w-full space-y-2.5">
+          <button onclick="dismissSplashScreen()" class="w-full py-3.5 rounded-2xl bg-sf-mid hover:bg-sf-light hover:text-sf-black text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+            <span>Launch ScaniFlora</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
+          </button>
+          <button onclick="dismissSplashScreen('scan')" class="w-full py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-sf-light font-bold text-xs transition">
+            Open QR Scanner Directly
+          </button>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           2. TOP APP HEADER BAR
+           ======================================================= -->
+      <header class="shrink-0 bg-sf-dark text-white px-4 pt-3 pb-2.5 flex items-center justify-between border-b border-white/10 z-20">
+        <div onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer min-w-0">
+          <div id="header-logo-slot" class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm shrink-0 overflow-hidden border border-white/20">
+            <img src="logo.png" alt="ScaniFlora Logo" class="w-full h-full object-contain rounded-lg" onerror="this.outerHTML=generateExactScaniFloraLogoSVG({ includeWordmark: false })" />
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-base tracking-tight leading-none">
+                <span class="text-white">Scani</span><span class="text-sf-light">Flora</span>
+              </span>
+              <span id="header-screen-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sf-mid/30 text-sf-light border border-sf-light/30">
+                Home
+              </span>
+            </div>
+            <p class="text-[10px] text-sf-light/85 leading-tight mt-0.5 truncate">Every tree has a story.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Quick Search Modal Trigger -->
+          <button onclick="openQuickSearchModal()" title="Search 39 Species" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <!-- Direct QR Scan Button -->
+          <button onclick="switchTab('scan')" class="px-2.5 py-1.5 rounded-xl bg-sf-mid hover:bg-sf-light hover:text-sf-black text-white font-extrabold text-[11px] flex items-center gap-1 transition active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke-linecap="round"/>
+              <rect x="9" y="9" width="6" height="6" rx="1"/>
+            </svg>
+            <span>Scan</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- =======================================================
+           3. SCROLLABLE VIEWPORT CONTAINER FOR ALL TABS
+           ======================================================= -->
+      <main id="app-scroll-viewport" class="flex-1 overflow-y-auto no-scrollbar bg-sf-cream relative">
+
+        <!-- =====================================================
+             TAB 1: HOME SCREEN
+             - Top Hero Card, 3 Stat Cards, Global Botanical & Conservation Overview, and Recent Scans History
+             ===================================================== -->
+        <section id="tab-screen-home" class="tab-screen p-4 pb-8 space-y-4">
+
+          <!-- Top Hero Card -->
+          <div class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0F512E] via-[#0D4829] to-[#082D19] text-white p-5 shadow-lg border border-sf-light/20">
+            <!-- Decorative Concentric Botanical Rings -->
+            <div class="pointer-events-none absolute -right-12 -bottom-12 w-48 h-48 rounded-full border-[10px] border-sf-light/10"></div>
+            <div class="pointer-events-none absolute -right-6 -bottom-6 w-36 h-36 rounded-full border-[8px] border-sf-light/10"></div>
+
+            <div class="relative z-10 space-y-3">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-sf-light/30 text-sf-light text-[9.5px] font-extrabold uppercase tracking-wider max-w-full">
+                <span class="w-2 h-2 rounded-full bg-sf-light shrink-0"></span>
+                <span class="truncate">QR-BASED BOTANICAL DISCOVERY PLATFORM</span>
+              </div>
+
+              <h2 class="text-[22px] font-serif font-bold leading-snug text-white">
+                "Every tree has a story. We just gave it a QR code."
+              </h2>
+
+              <p class="text-xs text-white/85 leading-relaxed">
+                Scan the QR code attached to any tree to quickly view its common name, scientific name, family, characteristics, habitat, conservation status, and uses.
+              </p>
+
+              <div class="flex items-center gap-2.5 pt-1">
+                <button onclick="switchTab('scan')" class="flex-1 py-3 px-4 rounded-2xl bg-[#3B9862] hover:bg-[#78C090] hover:text-sf-black text-white font-extrabold text-xs shadow-md transition flex items-center justify-center gap-2 active:scale-95">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke-linecap="round"/>
+                    <rect x="9" y="9" width="6" height="6" rx="1"/>
+                  </svg>
+                  <span>Scan Tree QR Tag</span>
+                </button>
+                <button onclick="triggerInstantDemoScan()" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-sf-light font-extrabold text-xs transition active:scale-95">
+                  Instant Demo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Counter Stat Cards -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div onclick="openOfflineLibraryModal()" class="bg-white rounded-2xl p-3 text-center border border-neutral-200/80 shadow-xs cursor-pointer hover:border-sf-mid transition">
+              <p id="home-stat-species" class="text-xl font-extrabold text-sf-dark font-mono">39</p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 mt-0.5">SPECIES</p>
+            </div>
+            <div onclick="openOfflineLibraryModal()" class="bg-white rounded-2xl p-3 text-center border border-neutral-200/80 shadow-xs cursor-pointer hover:border-sf-mid transition">
+              <p id="home-stat-families" class="text-xl font-extrabold text-sf-mid font-mono">17</p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 mt-0.5">FAMILIES</p>
+            </div>
+            <div onclick="switchTab('trees')" class="bg-white rounded-2xl p-3 text-center border border-neutral-200/80 shadow-xs cursor-pointer hover:border-sf-mid transition">
+              <p id="home-stat-scanned" class="text-xl font-extrabold text-sf-black font-mono">5</p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 mt-0.5">SCANNED</p>
+            </div>
+          </div>
+
+          <!-- Global Botanical & Conservation Overview Card -->
+          <div class="bg-white rounded-[28px] p-4 border border-neutral-200/80 shadow-xs space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sf-mid block">BOTANICAL DATABASE</span>
+                <h3 class="text-base font-serif font-bold text-sf-dark leading-snug">
+                  Global Botanical &amp; Conservation Overview
+                </h3>
+              </div>
+              <button onclick="openOfflineLibraryModal()" class="px-3 py-2 rounded-2xl bg-sf-tint hover:bg-sf-light/40 text-sf-dark font-extrabold text-[11px] shrink-0 transition">
+                Explore All &rarr;
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <!-- IUCN RED LIST COLUMN -->
+              <div class="p-3 rounded-2xl bg-[#F4F8F5] border border-sf-dark/10 space-y-1.5">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-sf-dark border-b border-sf-dark/10 pb-1">
+                  IUCN RED LIST
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Critically Endangered</span>
+                  <span class="font-mono font-bold text-red-600">2</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Endangered</span>
+                  <span class="font-mono font-bold text-orange-600">2</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Vulnerable</span>
+                  <span class="font-mono font-bold text-amber-600">6</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Near Threatened</span>
+                  <span class="font-mono font-bold text-sf-dark">5</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Least Concern</span>
+                  <span class="font-mono font-bold text-sf-mid">18</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Data Deficient / NE</span>
+                  <span class="font-mono font-bold text-neutral-500">6</span>
+                </div>
+              </div>
+
+              <!-- CONSERVATION STATUS COLUMN -->
+              <div class="p-3 rounded-2xl bg-[#F4F8F5] border border-sf-dark/10 space-y-1.5">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-sf-dark border-b border-sf-dark/10 pb-1">
+                  CONSERVATION STATUS
+                </p>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Critically Endangered</span>
+                  <span class="font-mono font-bold text-red-600">1</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Endangered</span>
+                  <span class="font-mono font-bold text-orange-600">1</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Vulnerable</span>
+                  <span class="font-mono font-bold text-amber-600">5</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Other Threatened</span>
+                  <span class="font-mono font-bold text-sf-dark">3</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Other Wildlife Species</span>
+                  <span class="font-mono font-bold text-sf-mid">29</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neutral-700 text-[11px]">Total Species</span>
+                  <span id="overview-total-species" class="font-mono font-bold text-sf-dark">39</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RECENT SCANS HISTORY AT BOTTOM OF HOME -->
+          <div id="home-newer-bottom" class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between px-0.5">
+              <h3 class="text-base font-serif font-bold text-sf-black">Recent scans</h3>
+              <button onclick="switchTab('trees')" class="text-xs font-extrabold text-sf-dark hover:text-sf-mid transition">
+                See all
+              </button>
+            </div>
+            <div id="home-recent-scans-list" class="space-y-2.5">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- =====================================================
+             TAB 2: HISTORY SCREEN (Scanned, Searched & Saved Trees)
+             ===================================================== -->
+        <section id="tab-screen-trees" class="tab-screen hidden p-4 pb-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-serif font-bold text-sf-black tracking-tight">History</h2>
+            <button onclick="clearScanHistory()" class="text-xs font-extrabold text-sf-dark hover:text-red-600 transition">
+              Clear
+            </button>
+          </div>
+
+          <!-- Search Past Trees Input -->
+          <div class="relative">
+            <svg class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="history-search-input"
+              type="text"
+              oninput="renderHistoryScreen()"
+              placeholder="Search your past trees..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-neutral-200 text-xs font-medium text-sf-black placeholder:text-neutral-400 focus:outline-none focus:border-sf-mid"
+            />
+          </div>
+
+          <!-- Filter Pills: All, Scanned, Searched, Saved -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="setHistoryFilter('all')" id="hist-filter-all" class="px-4 py-2 rounded-full text-xs font-bold bg-sf-black text-white shrink-0 transition">All</button>
+            <button onclick="setHistoryFilter('scanned')" id="hist-filter-scanned" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#EAEEEA] text-neutral-700 hover:bg-neutral-200 shrink-0 transition">Scanned</button>
+            <button onclick="setHistoryFilter('searched')" id="hist-filter-searched" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#EAEEEA] text-neutral-700 hover:bg-neutral-200 shrink-0 transition">Searched</button>
+            <button onclick="setHistoryFilter('saved')" id="hist-filter-saved" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#EAEEEA] text-neutral-700 hover:bg-neutral-200 shrink-0 transition">Saved</button>
+          </div>
+
+          <!-- Chronological Timeline Container (TODAY, YESTERDAY, EARLIER) -->
+          <div id="history-timeline-container" class="space-y-4">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 3: WORKABLE CAMERA QR CODE SCANNER SCREEN
+             ===================================================== -->
+        <section id="tab-screen-scan" class="tab-screen hidden p-4 pb-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sf-mid block">BOTANICAL QR DECODER</span>
+              <h2 class="text-lg font-serif font-bold text-sf-black">Scan Tree QR Tag</h2>
+            </div>
+            <span id="scan-selected-badge" class="px-2.5 py-1 rounded-full bg-sf-tint text-sf-dark font-mono text-[10px] font-extrabold">
+              CAMERA SCANNER
+            </span>
+          </div>
+
+          <!-- Camera Viewfinder Stage -->
+          <div class="relative w-full h-80 rounded-[28px] bg-[#0B1E13] overflow-hidden border-2 border-sf-dark shadow-xl flex flex-col items-center justify-center">
+            <!-- Live Camera Video & Hidden Decode Canvas -->
+            <video id="scanner-video" playsinline muted class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
+            <canvas id="scanner-canvas" class="hidden"></canvas>
+
+            <!-- Moving Green Scan Laser -->
+            <div class="laser-line"></div>
+
+            <!-- ScaniFlora Signature Reticle Corners -->
+            <div class="pointer-events-none absolute inset-7 z-20">
+              <div class="w-10 h-10 border-t-4 border-l-4 border-sf-light rounded-tl-2xl absolute top-0 left-0"></div>
+              <div class="w-10 h-10 border-t-4 border-r-4 border-sf-light rounded-tr-2xl absolute top-0 right-0"></div>
+              <div class="w-10 h-10 border-b-4 border-l-4 border-sf-light rounded-bl-2xl absolute bottom-0 left-0"></div>
+              <div class="w-10 h-10 border-b-4 border-r-4 border-sf-light rounded-br-2xl absolute bottom-0 right-0"></div>
+            </div>
+
+            <!-- Camera Prompt Placeholder -->
+            <div id="camera-idle-prompt" class="relative z-10 flex flex-col items-center text-center px-6 space-y-2.5">
+              <div class="w-14 h-14 rounded-2xl bg-sf-mid/20 border border-sf-light/40 text-sf-light flex items-center justify-center shadow-lg">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </div>
+              <h4 class="text-sm font-bold text-white">Point Camera at Tree QR Tag</h4>
+              <p class="text-[11px] text-white/70 leading-relaxed max-w-[230px]">
+                Align the QR plaque attached to any tree inside the reticle frame to automatically decode its story.
+              </p>
+            </div>
+
+            <!-- Status Pill at Bottom of Viewfinder -->
+            <div class="absolute bottom-3.5 inset-x-4 z-20 flex justify-center">
+              <span id="scanner-status-text" class="px-3.5 py-1 rounded-full bg-black/75 text-sf-light font-mono text-[10px] font-semibold text-center">
+                Point camera at a ScaniFlora QR plaque
+              </span>
+            </div>
+          </div>
+
+          <!-- Camera Scanner Controls: Start/Stop Live Camera & Upload/Snap QR Photo -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="toggleLiveCameraScanner()" class="py-3.5 px-3 rounded-2xl bg-sf-dark hover:bg-sf-mid text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition active:scale-95">
+              <svg class="w-4 h-4 text-sf-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span id="live-cam-label">Start Camera</span>
+            </button>
+
+            <label class="py-3.5 px-3 rounded-2xl bg-white hover:bg-sf-tint border border-neutral-200 text-sf-black font-extrabold text-xs flex items-center justify-center gap-2 shadow-xs transition cursor-pointer active:scale-95">
+              <svg class="w-4 h-4 text-sf-mid" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Scan QR Photo</span>
+              <input type="file" accept="image/*" capture="environment" onchange="handleQrImageUpload(event)" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Helpful Scanning Tip Banner -->
+          <div class="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-xs flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-sf-tint text-sf-dark flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke-linecap="round"/>
+                <rect x="9" y="9" width="6" height="6" rx="1"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-xs font-extrabold text-sf-black">How to Scan a Tree QR Tag</h4>
+              <p class="text-[11px] text-neutral-500 mt-0.5 leading-relaxed">
+                Point your phone camera directly at any printed tree plaque from the <strong>QR Tag</strong> tab, or tap <strong>Scan QR Photo</strong> to scan a captured QR image.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 4: QR TAG STUDIO SCREEN
+             ===================================================== -->
+        <section id="tab-screen-qrtag" class="tab-screen hidden p-4 pb-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sf-mid block">PHYSICAL TREE TAG HARDWARE</span>
+              <h2 class="text-lg font-serif font-bold text-sf-black">ScaniFlora QR Plaque Studio</h2>
+            </div>
+            <div class="flex gap-1 bg-white p-1 rounded-xl border border-neutral-200 text-[11px] font-bold">
+              <button onclick="openQrStudioMode('select')" id="qrmode-select-btn" class="px-2.5 py-1 rounded-lg bg-sf-dark text-white transition">Select Tree</button>
+              <button onclick="openQrStudioMode('add')" id="qrmode-add-btn" class="px-2.5 py-1 rounded-lg text-neutral-600 transition">+ New Tree</button>
+            </div>
+          </div>
+
+          <!-- Select Existing Tree Dropdown -->
+          <div id="qr-studio-select-panel" class="bg-white rounded-2xl p-3.5 border border-sf-dark/10 shadow-sm space-y-2">
+            <label class="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 block">
+              Choose Species for Weatherproof QR Plaque (39 Species)
+            </label>
+            <select id="plaque-tree-select" onchange="renderSelectedTreePlaque(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-sf-cream border border-sf-dark/15 text-xs font-bold text-sf-black focus:outline-none">
+            </select>
+          </div>
+
+          <!-- Add New Tree to Platform Form -->
+          <form id="qr-studio-add-panel" onsubmit="handleCreateNewTree(event)" class="hidden bg-white rounded-2xl p-4 border border-sf-dark/10 shadow-sm space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-sf-dark">Register New Tree Species &amp; Generate QR</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[10px] font-bold text-neutral-600">Common Name *</label>
+                <input id="new-tree-common" required type="text" placeholder="e.g., Ipil" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-sf-cream border border-neutral-200 text-xs" />
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-neutral-600">Scientific Name *</label>
+                <input id="new-tree-sci" required type="text" placeholder="Intsia bijuga" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-sf-cream border border-neutral-200 text-xs italic" />
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-neutral-600">Family Name *</label>
+                <input id="new-tree-fam" required type="text" placeholder="Fabaceae" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-sf-cream border border-neutral-200 text-xs" />
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-neutral-600">Primary Use *</label>
+                <input id="new-tree-use" required type="text" placeholder="Timber, shade" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-sf-cream border border-neutral-200 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-neutral-600">Interesting Fact &amp; Story *</label>
+              <textarea id="new-tree-fact" required rows="2" placeholder="Describe the tree's story and ecological value..." class="w-full mt-0.5 px-3 py-2 rounded-xl bg-sf-cream border border-neutral-200 text-xs"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-sf-dark text-white font-extrabold text-xs">
+              Save Species &amp; Generate QR Plaque
+            </button>
+          </form>
+
+          <!-- Weatherproof Dark Tree Plaque Preview Card -->
+          <div id="printable-qr-plaque" class="relative bg-[#1C1C1C] text-white rounded-[32px] px-6 py-5 border-[2.5px] border-[#0D4829] shadow-xl flex flex-col items-center text-center select-none">
+            <!-- Top-Left & Top-Right Mounting Rivets -->
+            <span class="absolute top-4 left-4 w-3.5 h-3.5 rounded-full bg-white border-[3px] border-[#5E5E5E] shadow-inner"></span>
+            <span class="absolute top-4 right-4 w-3.5 h-3.5 rounded-full bg-white border-[3px] border-[#5E5E5E] shadow-inner"></span>
+
+            <!-- Top Brand Header -->
+            <div class="w-full pb-3 border-b border-white/10">
+              <h3 class="text-xl font-extrabold tracking-tight leading-none">
+                <span class="text-[#78C090]">Scani</span><span class="text-white">Flora</span>
+              </h3>
+              <p class="text-[11px] text-neutral-400 mt-1 font-medium">
+                Every tree has a story. &bull; Verified QR Tag
+              </p>
+            </div>
+
+            <!-- Center White Rounded QR Box with Leaf Sprouts & 'S' Center Badge -->
+            <div id="plaque-qr-container" class="my-4 w-52 h-52 bg-white rounded-[26px] p-3.5 shadow-md flex items-center justify-center">
+              <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Species Title & Taxonomy -->
+            <div class="w-full pb-3.5">
+              <h4 id="plaque-common-name" class="text-[26px] font-serif font-bold text-white leading-tight">Almaciga</h4>
+              <p id="plaque-sci-name" class="text-sm italic text-[#78C090] font-medium mt-0.5">Agathis dammara</p>
+              <p id="plaque-family-name" class="text-xs font-semibold text-white/90 mt-1.5">Family: Araucariaceae &bull; Use: Timber</p>
+            </div>
+
+            <!-- Bottom Metadata Row & Mounting Rivets -->
+            <div class="w-full pt-3 pb-1 border-t border-white/10 flex items-center justify-between text-[11px] font-mono font-bold text-[#78C090] tracking-wider uppercase px-3">
+              <span id="plaque-tag-code">TAG: SF-01</span>
+              <span id="plaque-status-meta">NATIVE &bull; VULNERABLE</span>
+            </div>
+
+            <!-- Bottom-Left & Bottom-Right Mounting Rivets -->
+            <span class="absolute bottom-3.5 left-4 w-3.5 h-3.5 rounded-full bg-white border-[3px] border-[#5E5E5E] shadow-inner"></span>
+            <span class="absolute bottom-3.5 right-4 w-3.5 h-3.5 rounded-full bg-white border-[3px] border-[#5E5E5E] shadow-inner"></span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button onclick="simulateScanFromPlaqueStudio()" class="py-3 px-2.5 rounded-2xl bg-[#3B9862] hover:bg-[#0D4829] text-white font-extrabold text-[11px] shadow-md transition flex items-center justify-center gap-1.5 active:scale-95">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke-linecap="round"/>
+                <rect x="9" y="9" width="6" height="6" rx="1"/>
+              </svg>
+              <span>Test Scan</span>
+            </button>
+            <button onclick="downloadPlaqueQrPng()" class="py-3 px-2.5 rounded-2xl bg-sf-dark hover:bg-sf-black text-white font-extrabold text-[11px] shadow-md transition flex items-center justify-center gap-1.5 active:scale-95">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Save PNG</span>
+            </button>
+            <button onclick="window.print()" class="py-3 px-2.5 rounded-2xl bg-white hover:bg-neutral-50 text-[#0D4829] border border-neutral-200 font-extrabold text-[11px] shadow-sm transition flex items-center justify-center gap-1.5 active:scale-95">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Print</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 5: EXPLORE SCREEN
+             ===================================================== -->
+        <section id="tab-screen-brand" class="tab-screen hidden p-4 pb-10 space-y-4 bg-[#EFF2EF]">
+          <div class="space-y-3.5">
+            <div>
+              <h2 class="text-[26px] font-serif font-bold text-[#1C1C1C] tracking-tight leading-none">Explore</h2>
+              <p class="text-[13px] text-[#555E58] mt-1.5 font-medium">More ways to meet the trees around you.</p>
+            </div>
+
+            <!-- 2x3 Grid -->
+            <div class="grid grid-cols-2 gap-3.5">
+              <!-- 1. Trail map -->
+              <div onclick="openExploreFeatureModal('trail')" class="bg-[#F7F9F7] rounded-[24px] p-4 border border-[#E1E6E2] shadow-xs hover:border-sf-mid transition cursor-pointer active:scale-95 flex flex-col justify-between min-h-[144px]">
+                <div class="w-11 h-11 rounded-[14px] bg-[#DCE5DF] text-[#1A3826] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path d="M12 21s-6.5-6.2-6.5-11.5a6.5 6.5 0 1 1 13 0c0 5.3-6.5 11.5-6.5 11.5z" stroke-linejoin="round"></path>
+                    <circle cx="12" cy="9.5" r="2.3"></circle>
+                  </svg>
+                </div>
+                <div class="mt-3">
+                  <h3 class="text-[15px] font-bold text-[#1C1C1C]">Trail map</h3>
+                  <p class="text-[12px] text-[#5F6862] mt-1 leading-snug">See tagged trees along the path</p>
+                </div>
+              </div>
+
+              <!-- 2. Offline library -->
+              <div onclick="openOfflineLibraryModal()" class="bg-[#F7F9F7] rounded-[24px] p-4 border border-[#E1E6E2] shadow-xs hover:border-sf-mid transition cursor-pointer active:scale-95 flex flex-col justify-between min-h-[144px]">
+                <div class="w-11 h-11 rounded-[14px] bg-[#DCE5DF] text-[#1A3826] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <line x1="3" y1="3" x2="21" y2="21" stroke-linecap="round"></line>
+                    <path d="M8.5 16.5a5 5 0 0 1 7 0" stroke-linecap="round"></path>
+                    <path d="M2 8.82a15 15 0 0 1 4.17-2.65" stroke-linecap="round"></path>
+                    <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76" stroke-linecap="round"></path>
+                  </svg>
+                </div>
+                <div class="mt-3">
+                  <h3 class="text-[15px] font-bold text-[#1C1C1C]">Offline library</h3>
+                  <p class="text-[12px] text-[#5F6862] mt-1 leading-snug">Scan with no signal</p>
+                </div>
+              </div>
+
+              <!-- 3. My collection -->
+              <div onclick="openExploreFeatureModal('collection')" class="bg-[#F7F9F7] rounded-[24px] p-4 border border-[#E1E6E2] shadow-xs hover:border-sf-mid transition cursor-pointer active:scale-95 flex flex-col justify-between min-h-[144px]">
+                <div class="w-11 h-11 rounded-[14px] bg-[#DCE5DF] text-[#1A3826] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="5"></circle>
+                    <path d="M9.5 13.5L8 21l4-2.5 4 2.5-1.5-7.5" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div class="mt-3">
+                  <h3 class="text-[15px] font-bold text-[#1C1C1C]">My collection</h3>
+                  <p class="text-[12px] text-[#5F6862] mt-1 leading-snug">Badges for trees you find</p>
+                </div>
+              </div>
+
+              <!-- 4. Tree quiz -->
+              <div onclick="openExploreFeatureModal('quiz')" class="bg-[#F7F9F7] rounded-[24px] p-4 border border-[#E1E6E2] shadow-xs hover:border-sf-mid transition cursor-pointer active:scale-95 flex flex-col justify-between min-h-[144px]">
+                <div class="w-11 h-11 rounded-[14px] bg-[#DCE5DF] text-[#1A3826] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.1 2-2.1 3.2" stroke-linecap="round"></path>
+                    <circle cx="12" cy="17" r="0.8" fill="currentColor"></circle>
+                  </svg>
+                </div>
+                <div class="mt-3">
+                  <h3 class="text-[15px] font-bold text-[#1C1C1C]">Tree quiz</h3>
+                  <p class="text-[12px] text-[#5F6862] mt-1 leading-snug">Test what you learned</p>
+                </div>
+              </div>
+
+              <!-- 5. Audio guide -->
+              <div onclick="openExploreFeatureModal('audio')" class="bg-[#F7F9F7] rounded-[24px] p-4 border border-[#E1E6E2] shadow-xs hover:border-sf-mid transition cursor-pointer active:scale-95 flex flex-col justify-between min-h-[144px]">
+                <div class="w-11 h-11 rounded-[14px] bg-[#DCE5DF] text-[#1A3826] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke-linecap="round"></path>
+                  </svg>
+                </div>
+                <div class="mt-3">
+                  <h3 class="text-[15px] font-bold text-[#1C1C1C]">Audio guide</h3>
+                  <p class="text-[12px] text-[#5F6862] mt-1 leading-snug">Hear the tree's story</p>
+                </div>
+              </div>
+
+              <!-- 6. Report & suggest -->
+              <div onclick="openExploreFeatureModal('report')" class="bg-[#F7F9F7] rounded-[24px] p-4 border border-[#E1E6E2] shadow-xs hover:border-sf-mid transition cursor-pointer active:scale-95 flex flex-col justify-between min-h-[144px]">
+                <div class="w-11 h-11 rounded-[14px] bg-[#DCE5DF] text-[#1A3826] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" stroke-linejoin="round"></path>
+                    <line x1="4" y1="22" x2="4" y2="15" stroke-linecap="round"></line>
+                  </svg>
+                </div>
+                <div class="mt-3">
+                  <h3 class="text-[15px] font-bold text-[#1C1C1C]">Report &amp; suggest</h3>
+                  <p class="text-[12px] text-[#5F6862] mt-1 leading-snug">Help fix wrong info</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dark Trust Footer Banner -->
+            <div class="bg-[#0B1510] text-white rounded-[24px] p-4 shadow-md border border-[#1E3328] space-y-1.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-full bg-[#163022] text-[#4CC37A] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+                </div>
+                <h4 class="text-[14px] font-bold tracking-tight text-white">Information you can trust</h4>
+              </div>
+              <p class="text-[12px] text-[#9BA8A0] leading-relaxed pl-8">
+                Each tree page lists its sources and review date, so you always know where facts come from.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- =======================================================
+           4. SLIDE-UP TREE STORY & BOTANICAL PROFILE SHEET
+           ======================================================= -->
+      <div id="tree-profile-backdrop" onclick="closeTreeProfileSheet()" class="sheet-backdrop hidden opacity-0 absolute inset-0 bg-black/60 backdrop-blur-xs z-30"></div>
+
+      <div id="tree-profile-sheet" class="sheet-panel translate-y-full absolute inset-x-0 bottom-0 max-h-[88%] bg-white rounded-t-[32px] shadow-2xl z-40 flex flex-col overflow-hidden border-t border-sf-dark/15">
+        <!-- Drag Handle & Top Actions -->
+        <div class="shrink-0 pt-2.5 pb-2 px-4 border-b border-neutral-100 flex items-center justify-between bg-white">
+          <div class="flex items-center gap-2">
+            <span id="sheet-tag-id" class="px-2.5 py-0.5 rounded-lg bg-sf-dark text-white font-mono text-xs font-extrabold">SF-32</span>
+            <span id="sheet-geo-badge" class="px-2.5 py-0.5 rounded-full bg-sf-tint text-sf-dark text-[10px] font-extrabold uppercase">Native</span>
+          </div>
+          <div class="w-10 h-1.5 rounded-full bg-neutral-300"></div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleSaveCurrentTree()" id="sheet-save-btn" title="Save Tree" class="p-2 rounded-full bg-neutral-100 hover:bg-sf-tint text-sf-dark transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </button>
+            <button onclick="closeTreeProfileSheet()" class="p-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Tree Profile Content -->
+        <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4">
+          <!-- Title & Audio Pronunciation -->
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 id="sheet-common-name" class="text-2xl font-serif font-bold text-sf-black leading-tight">Smooth narra</h2>
+              <p id="sheet-sci-name" class="text-sm italic text-sf-mid font-semibold mt-0.5">Pterocarpus indicus forma indicus</p>
+              <p id="sheet-family-name" class="text-xs font-bold text-neutral-500 mt-0.5">Family: Fabaceae</p>
+            </div>
+            <button onclick="speakCurrentTreeStory()" class="px-3 py-2 rounded-2xl bg-sf-tint hover:bg-sf-light/40 text-sf-dark font-extrabold text-xs flex items-center gap-1.5 shrink-0 transition active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>Listen</span>
+            </button>
+          </div>
+
+          <!-- Conservation Status Row (IUCN + DAO 2026-20) -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-sf-cream border border-sf-dark/10">
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-neutral-500 block">IUCN RED LIST STATUS</span>
+              <span id="sheet-iucn-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold border">Endangered</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-sf-cream border border-sf-dark/10">
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-neutral-500 block">DAO 2026-20 STATUS</span>
+              <span id="sheet-dao-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold border">Vulnerable</span>
+            </div>
+          </div>
+
+          <!-- Key Botanical Attributes Grid -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-white border border-neutral-200/80">
+              <span class="text-[10px] font-bold text-neutral-400 uppercase block">Typical Height</span>
+              <p id="sheet-height" class="text-xs font-extrabold text-sf-black mt-0.5">Up to 33 meters tall</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-white border border-neutral-200/80">
+              <span class="text-[10px] font-bold text-neutral-400 uppercase block">Uses &amp; Benefits</span>
+              <p id="sheet-uses" class="text-xs font-extrabold text-sf-dark mt-0.5 capitalize">Furniture</p>
+            </div>
+          </div>
+
+          <!-- Natural Habitat -->
+          <div class="p-3.5 rounded-2xl bg-sf-tint/60 border border-sf-mid/20 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sf-dark block">Natural Habitat &amp; Ecology</span>
+            <p id="sheet-habitat" class="text-xs text-neutral-800 leading-relaxed"></p>
+          </div>
+
+          <!-- Botanical Description -->
+          <div class="p-3.5 rounded-2xl bg-white border border-neutral-200/80 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 block">Tree Description &amp; Characteristics</span>
+            <p id="sheet-description" class="text-xs text-neutral-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Interesting Facts & Story -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-sf-dark to-[#09351E] text-white space-y-1.5 shadow">
+            <div class="flex items-center gap-1.5 text-sf-light text-[10px] font-extrabold uppercase tracking-wider">
+              <span>&#10024; Interesting Fact &amp; Tree Story</span>
+            </div>
+            <p id="sheet-fact" class="text-xs text-white/95 leading-relaxed"></p>
+          </div>
+
+          <!-- Verified Source Footer -->
+          <div class="p-3 rounded-2xl bg-neutral-100 text-[11px] text-neutral-600 flex items-center justify-between">
+            <span>Verified Botanical Record • IUCN / DAO 2026-20</span>
+            <button onclick="openCurrentTreeInQrStudio()" class="font-extrabold text-sf-dark underline">View QR Plaque</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           5. INTERACTIVE EXPLORE / OFFLINE LIBRARY / SEARCH MODAL
+           ======================================================= -->
+      <div id="universal-modal" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-xs flex flex-col justify-end">
+        <div class="bg-sf-cream rounded-t-[32px] max-h-[86%] flex flex-col overflow-hidden shadow-2xl border-t border-sf-dark/15">
+          <div class="p-4 bg-white border-b border-neutral-200 flex items-center justify-between">
+            <div>
+              <span id="umodal-subtitle" class="text-[10px] font-extrabold uppercase tracking-wider text-sf-mid block">SCANIFLORA EXPLORE</span>
+              <h3 id="umodal-title" class="text-base font-serif font-bold text-sf-black">Feature</h3>
+            </div>
+            <button onclick="closeUniversalModal()" class="p-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div id="umodal-body" class="p-4 overflow-y-auto no-scrollbar space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           6. BOTTOM NAVIGATION BAR (Home | History | Scan | QR Tag | Explore)
+           ======================================================= -->
+      <nav class="shrink-0 bg-white border-t border-neutral-200/80 px-2 pt-1.5 pb-2.5 flex items-center justify-around z-20 select-none">
+
+        <!-- Tab 1: Home -->
+        <button onclick="switchTab('home')" id="bnav-home" class="bnav-btn flex-1 py-1 flex flex-col items-center gap-0.5 text-sf-dark font-extrabold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" stroke-linejoin="round"></path>
+          </svg>
+          <span class="text-[10px]">Home</span>
+        </button>
+
+        <!-- Tab 2: History -->
+        <button onclick="switchTab('trees')" id="bnav-trees" class="bnav-btn flex-1 py-1 flex flex-col items-center gap-0.5 text-neutral-400 font-semibold transition">
+          <svg id="bnav-trees-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+          <span id="bnav-trees-label" class="text-[10px]">History</span>
+        </button>
+
+        <!-- Tab 3: Center Raised QR Scan Button -->
+        <button onclick="switchTab('scan')" id="bnav-scan" class="flex-1 flex flex-col items-center -mt-6">
+          <div id="bnav-scan-circle" class="w-14 h-14 rounded-2xl bg-sf-dark text-white shadow-lg border-4 border-white flex items-center justify-center transition transform active:scale-95">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M4 8V6a2 2 0 0 1 2-2h2" stroke-linecap="round"></path>
+              <path d="M16 4h2a2 2 0 0 1 2 2v2" stroke-linecap="round"></path>
+              <path d="M20 16v2a2 2 0 0 1-2 2h-2" stroke-linecap="round"></path>
+              <path d="M8 20H6a2 2 0 0 1-2-2v-2" stroke-linecap="round"></path>
+              <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+            </svg>
+          </div>
+          <span class="text-[10px] font-extrabold text-sf-dark mt-0.5">Scan</span>
+        </button>
+
+        <!-- Tab 4: QR Tag -->
+        <button onclick="switchTab('qrtag')" id="bnav-slot4" class="bnav-btn flex-1 py-1 flex flex-col items-center gap-0.5 text-neutral-400 font-semibold transition">
+          <svg id="bnav-slot4-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span id="bnav-slot4-label" class="text-[10px]">QR Tag</span>
+        </button>
+
+        <!-- Tab 5: Explore -->
+        <button onclick="switchTab('brand')" id="bnav-brand" class="bnav-btn flex-1 py-1 flex flex-col items-center gap-0.5 text-neutral-400 font-semibold transition">
+          <svg id="bnav-brand-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" stroke-linejoin="round"></polygon>
+          </svg>
+          <span id="bnav-brand-label" class="text-[10px]">Explore</span>
+        </button>
+
+      </nav>
+
+      <!-- Toast Notification Banner -->
+      <div id="toast-banner" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-sf-black/95 text-white text-xs font-bold px-4 py-2 rounded-full shadow-xl border border-sf-light/30 whitespace-nowrap">
+        Notification
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT (LOGO, 39 SPECIES DB, QR ENGINE, UI)
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. ACCURATE SCANIFLORA VECTOR LOGO FALLBACK GENERATOR
+       --------------------------------------------------------- */
+    function generateExactScaniFloraLogoSVG(options = {}) {
+      const { highlight = null, includeWordmark = false } = options;
+      const dim = (part) => (highlight && highlight !== part ? 'opacity="0.20"' : 'opacity="1"');
+
+      return `
+        <svg viewBox="0 0 ${includeWordmark ? '240 318' : '240 268'}" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+          <g ${dim('frame')}>
+            <path d="M52 74 V33 C52 18.5 63.5 7 78 7 H162 C176.5 7 188 18.5 188 33 V74 H182.5 V42 H57.5 V74 Z" fill="#1C1C1C"/>
+            <rect x="49.5" y="63" width="2.5" height="9.5" rx="1.2" fill="#1C1C1C"/>
+            <circle cx="120" cy="17" r="2.1" fill="#FFFFFF"/>
+            <circle cx="93" cy="26.8" r="3.2" fill="#FFFFFF"/>
+            <rect x="104" y="25.2" width="32" height="3.2" rx="1.6" fill="#FFFFFF"/>
+            <path d="M52 193 V234 C52 248.5 63.5 260 78 260 H162 C176.5 260 188 248.5 188 234 V193 H182.5 V224 H57.5 V193 Z" fill="#1C1C1C"/>
+            <circle cx="120" cy="241.5" r="11.5" fill="#FFFFFF"/>
+          </g>
+          <g ${dim('reticle')}>
+            <path d="M56.5 108 V81 C56.5 72.5 63.5 65.5 72 65.5 H103" fill="none" stroke="#1C1C1C" stroke-width="5" stroke-linecap="butt"/>
+            <path d="M183.5 151 V178 C183.5 186.5 176.5 193.5 168 193.5 H137" fill="none" stroke="#1C1C1C" stroke-width="5" stroke-linecap="butt"/>
+          </g>
+          <g ${dim('canopy')}>
+            <rect x="92" y="89" width="15" height="15" fill="none" stroke="#0D4829" stroke-width="2.6"/>
+            <rect x="96" y="93" width="7" height="7" fill="#0D4829"/>
+            <rect x="133" y="89" width="15" height="15" fill="none" stroke="#0D4829" stroke-width="2.6"/>
+            <rect x="137" y="93" width="7" height="7" fill="#0D4829"/>
+            <rect x="92" y="130" width="15" height="15" fill="none" stroke="#0D4829" stroke-width="2.6"/>
+            <rect x="96" y="134" width="7" height="7" fill="#0D4829"/>
+            <g fill="#0D4829">
+              <rect x="110" y="88" width="3" height="6"/><rect x="116" y="88" width="3" height="3"/><rect x="122" y="88" width="3" height="6"/><rect x="127" y="88" width="3" height="3"/>
+              <rect x="113" y="91" width="3" height="6"/><rect x="119" y="94" width="6" height="3"/><rect x="127" y="94" width="3" height="6"/>
+              <rect x="110" y="97" width="6" height="3"/><rect x="116" y="100" width="6" height="4"/><rect x="125" y="100" width="5" height="3"/>
+              <rect x="110" y="103" width="3" height="4"/><rect x="122" y="103" width="3" height="6"/>
+              <rect x="91" y="107" width="6" height="3"/><rect x="100" y="107" width="4" height="6"/><rect x="107" y="107" width="6" height="3"/>
+              <rect x="115" y="107" width="5" height="5"/><rect x="125" y="107" width="5" height="4"/><rect x="133" y="107" width="6" height="3"/><rect x="142" y="107" width="6" height="4"/>
+              <rect x="91" y="112" width="4" height="6"/><rect x="97" y="113" width="3" height="5"/><rect x="104" y="113" width="6" height="4"/>
+              <rect x="112" y="112" width="4" height="6"/><rect x="118" y="113" width="6" height="4"/><rect x="127" y="113" width="4" height="6"/>
+              <rect x="134" y="112" width="5" height="5"/><rect x="141" y="113" width="7" height="4"/>
+              <rect x="91" y="120" width="7" height="4"/><rect x="101" y="119" width="5" height="6"/><rect x="109" y="119" width="5" height="4"/>
+              <rect x="116" y="119" width="8" height="5"/><rect x="126" y="120" width="4" height="5"/><rect x="132" y="119" width="7" height="4"/><rect x="142" y="119" width="6" height="6"/>
+              <rect x="95" y="125" width="5" height="3"/><rect x="103" y="125" width="4" height="3"/><rect x="111" y="125" width="4" height="6"/>
+              <rect x="118" y="125" width="5" height="4"/><rect x="125" y="126" width="6" height="4"/><rect x="134" y="125" width="6" height="4"/><rect x="143" y="126" width="5" height="4"/>
+              <rect x="110" y="132" width="4" height="6"/><rect x="116" y="130" width="6" height="4"/><rect x="124" y="132" width="4" height="7"/>
+              <rect x="130" y="131" width="9" height="9" fill="none" stroke="#0D4829" stroke-width="2.2"/>
+              <rect x="133" y="134" width="3" height="3"/>
+              <rect x="142" y="131" width="6" height="5"/><rect x="141" y="138" width="7" height="3"/>
+              <rect x="110" y="140" width="6" height="5"/><rect x="118" y="136" width="4" height="9"/><rect x="124" y="141" width="7" height="4"/>
+              <rect x="133" y="142" width="7" height="3"/><rect x="142" y="142" width="6" height="3"/>
+            </g>
+            <path d="M121 63 C115 71 115 79 120 85 C126 79 126 71 121 63 Z" fill="#3B9862"/>
+            <path d="M108 69 C106 75 108 82 113 85 C116 79 113 73 108 69 Z" fill="#78C090"/>
+            <path d="M133 69 C135 75 133 82 128 85 C125 79 128 73 133 69 Z" fill="#78C090"/>
+            <path d="M97 74 C96 80 99 86 105 87 C107 81 103 76 97 74 Z" fill="#3B9862"/>
+            <path d="M143 74 C144 80 141 86 135 87 C133 81 137 76 143 74 Z" fill="#3B9862"/>
+            <path d="M88 81 C88 85 91 88 96 88 C96 83 93 81 88 81 Z" fill="#78C090"/>
+            <path d="M152 81 C152 85 149 88 144 88 C144 83 147 81 152 81 Z" fill="#78C090"/>
+            <path d="M77 84 C77 92 83 96 90 95 C90 88 84 84 77 84 Z" fill="#0D4829"/>
+            <path d="M68 95 C71 101 77 103 83 101 C81 95 75 93 68 95 Z" fill="#3B9862"/>
+            <path d="M81 98 C83 103 87 105 92 104 C91 99 86 97 81 98 Z" fill="#3B9862"/>
+            <path d="M65 107 C69 113 76 114 81 110 C78 104 71 104 65 107 Z" fill="#78C090"/>
+            <path d="M77 112 C81 117 87 118 93 114 C89 109 82 109 77 112 Z" fill="#3B9862"/>
+            <path d="M61 119 C67 126 76 127 83 122 C78 115 69 115 61 119 Z" fill="#0D4829"/>
+            <path d="M76 125 C80 131 87 132 93 128 C89 122 82 122 76 125 Z" fill="#0D4829"/>
+            <path d="M68 134 C73 139 80 139 85 134 C81 129 74 130 68 134 Z" fill="#3B9862"/>
+            <path d="M73 144 C78 147 85 146 89 141 C84 137 77 139 73 144 Z" fill="#0D4829"/>
+            <path d="M81 152 C86 154 92 152 95 147 C90 144 84 147 81 152 Z" fill="#0D4829"/>
+            <path d="M90 158 C94 159 99 156 101 151 C96 149 92 153 90 158 Z" fill="#0D4829"/>
+            <path d="M163 84 C163 92 157 96 150 95 C150 88 156 84 163 84 Z" fill="#0D4829"/>
+            <path d="M172 95 C169 101 163 103 157 101 C159 95 165 93 172 95 Z" fill="#3B9862"/>
+            <path d="M159 98 C157 103 153 105 148 104 C149 99 154 97 159 98 Z" fill="#3B9862"/>
+            <path d="M175 107 C171 113 164 114 159 110 C162 104 169 104 175 107 Z" fill="#78C090"/>
+            <path d="M163 112 C159 117 153 118 147 114 C151 109 158 109 163 112 Z" fill="#3B9862"/>
+            <path d="M179 119 C173 126 164 127 157 122 C162 115 171 115 179 119 Z" fill="#3B9862"/>
+            <path d="M164 125 C160 131 153 132 147 128 C151 122 158 122 164 125 Z" fill="#0D4829"/>
+            <path d="M172 134 C167 139 160 139 155 134 C159 129 166 130 172 134 Z" fill="#3B9862"/>
+            <path d="M167 144 C162 147 155 146 151 141 C156 137 163 139 167 144 Z" fill="#0D4829"/>
+            <path d="M159 152 C154 154 148 152 145 147 C150 144 156 147 159 152 Z" fill="#0D4829"/>
+            <path d="M150 158 C146 159 141 156 139 151 C144 149 148 153 150 158 Z" fill="#0D4829"/>
+          </g>
+          <g ${dim('trunk')}>
+            <path d="M95 145 C100 147 104 150 106 154 C102 153 98 149 95 145 Z" fill="#0D4829"/>
+            <path d="M74 189 C91 183 107 183 113 176 C119 168 100 161 102 151 C104 143 118 141 138 146 C123 146 113 148 113 154 C113 161 132 166 125 177 C120 185 102 187 74 189 Z" fill="#0D4829"/>
+            <path d="M88 192 C98 188 106 186 112 182 C107 188 99 191 88 192 Z" fill="#0D4829"/>
+            <path d="M118 149 C128 147 138 150 146 144 C139 151 128 151 122 156 C118 159 135 165 132 175 C130 182 143 184 160 189 C141 186 129 184 123 178 C128 169 112 162 118 149 Z" fill="#3B9862"/>
+            <path d="M127 182 C134 186 142 189 150 192 C139 190 132 187 127 182 Z" fill="#3B9862"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* ---------------------------------------------------------
+       1B. STYLIZED BRAND QR CODE WITH LEAF SPROUTS & CENTER 'S' BADGE
+       --------------------------------------------------------- */
+    function generateRealIsoQrSvg(payload, scale) {
+      try {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'H');
+          qr.addData(payload);
+          qr.make();
+          return qr.createSvgTag(scale || 4, 2);
+        }
+      } catch (e) {}
+      return '<div class="text-xs font-mono text-sf-dark p-4">QR: ' + payload + '</div>';
+    }
+
+    function generateStylizedPlaqueQrSVG(tree) {
+      const payload = `SCANIFLORA:${tree.id}:${tree.commonName}`;
+      try {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'H');
+          qr.addData(payload);
+          qr.make();
+          const count = qr.getModuleCount();
+          const qrSize = 148;
+          const cellSize = qrSize / count;
+          const offsetX = 25;
+          const offsetY = 30;
+          const modules = [];
+          // High-contrast dark palette so cameras & jsQR always read modules accurately
+          const colors = ['#1C1C1C', '#0D4829'];
+
+          const isFinderPattern = (r, c) =>
+            (r < 8 && c < 8) ||
+            (r < 8 && c >= count - 8) ||
+            (r >= count - 8 && c < 8);
+
+          const centerHalf = 2;
+          const mid = Math.floor(count / 2);
+          const isCenterBadge = (r, c) =>
+            r >= mid - centerHalf && r <= mid + centerHalf &&
+            c >= mid - centerHalf && c <= mid + centerHalf;
+
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (isFinderPattern(r, c) || isCenterBadge(r, c)) continue;
+              if (qr.isDark(r, c)) {
+                const color = colors[(r * 5 + c * 11) % colors.length];
+                const x = (offsetX + c * cellSize).toFixed(2);
+                const y = (offsetY + r * cellSize).toFixed(2);
+                const w = (cellSize * 0.96).toFixed(2);
+                modules.push(`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="1.1" fill="${color}"/>`);
+              }
+            }
+          }
+
+          // Exact ISO 7:5:3 finder pattern proportions for reliable detection
+          const renderFinder = (fx, fy) => {
+            const s7 = (7 * cellSize).toFixed(2);
+            const s5 = (5 * cellSize).toFixed(2);
+            const s3 = (3 * cellSize).toFixed(2);
+            const o1 = cellSize.toFixed(2);
+            const o2 = (2 * cellSize).toFixed(2);
+            return `
+              <rect x="${fx.toFixed(2)}" y="${fy.toFixed(2)}" width="${s7}" height="${s7}" rx="2.5" fill="#0D4829"/>
+              <rect x="${(fx + parseFloat(o1)).toFixed(2)}" y="${(fy + parseFloat(o1)).toFixed(2)}" width="${s5}" height="${s5}" rx="1.5" fill="#FFFFFF"/>
+              <rect x="${(fx + parseFloat(o2)).toFixed(2)}" y="${(fy + parseFloat(o2)).toFixed(2)}" width="${s3}" height="${s3}" rx="1.2" fill="#0D4829"/>
+            `;
+          };
+
+          const trX = offsetX + (count - 7) * cellSize;
+          const blY = offsetY + (count - 7) * cellSize;
+          const badgeSize = (4.4 * cellSize).toFixed(2);
+          const badgeX = (offsetX + (qrSize - parseFloat(badgeSize)) / 2).toFixed(2);
+          const badgeY = (offsetY + (qrSize - parseFloat(badgeSize)) / 2).toFixed(2);
+
+          return `
+            <svg viewBox="0 0 198 198" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="198" height="198" fill="#FFFFFF"/>
+              <!-- Top 3 Leaf Sprouts above QR -->
+              <path d="M99 5 C94 12 94 20 99 24 C104 20 104 12 99 5 Z" fill="#3B9862"/>
+              <path d="M81 10 C78 16 80 21 85 24 C87 19 85 13 81 10 Z" fill="#78C090"/>
+              <path d="M117 10 C120 16 118 21 113 24 C111 19 113 13 117 10 Z" fill="#78C090"/>
+
+              <!-- Exact 7:5:3 Finder Patterns -->
+              ${renderFinder(offsetX, offsetY)}
+              ${renderFinder(trX, offsetY)}
+              ${renderFinder(offsetX, blY)}
+
+              <!-- Real Scannable QR Data Modules -->
+              ${modules.join('')}
+
+              <!-- Compact Center 'S' Badge (within 30% ECC-H recovery) -->
+              <rect x="${badgeX}" y="${badgeY}" width="${badgeSize}" height="${badgeSize}" rx="5" fill="#0D4829"/>
+              <path d="M103 97 C99 95.5 94.5 97 94.5 100.5 C94.5 104.5 103.5 103.5 103.5 108.5 C103.5 111.5 98 113 94.5 110.5" fill="none" stroke="#78C090" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          `;
+        }
+      } catch (e) {}
+      return generateRealIsoQrSvg(payload, 3);
+    }
+
+    function downloadPlaqueQrPng() {
+      const tree = TREES_DB.find(t => t.id === currentPlaqueTreeId) || TREES_DB[0];
+      const svgMarkup = generateStylizedPlaqueQrSVG(tree);
+      const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 600;
+        canvas.height = 600;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 600, 600);
+        ctx.drawImage(img, 0, 0, 600, 600);
+        URL.revokeObjectURL(url);
+
+        const link = document.createElement('a');
+        link.download = `ScaniFlora_${tree.id}_${tree.commonName.replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast(`Saved ${tree.id} QR PNG!`);
+      };
+      img.src = url;
+    }
+
+    /* ---------------------------------------------------------
+       2. COMPLETE 39 SPECIES GLOBAL BOTANICAL DATASET (SF-01 to SF-39)
+       --------------------------------------------------------- */
+    let TREES_DB = [
+      { id: 'SF-01', num: 1, commonName: 'Almaciga', scientificName: 'Agathis dammara', family: 'Araucariaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Vulnerable', height: 'Up to 50-60 meters tall', habitat: 'Found in Montane forests of Luzon, Palawan, Visayas, and Mindanao, typically above 200 meters.', description: 'Almaciga is a large tree with a pyramidal crown and whorled branches, growing to a height of 50 to 60 meters, the trunk up to 3 meters in diameter with a smooth and graying bark exuding resin.', fact: 'Almaciga is considered the supreme ruler of the forest, the king among trees, believed to absorb the essence of nature and chosen historically as exclusive royal timber.' },
+      { id: 'SF-02', num: 2, commonName: 'Anang', scientificName: 'Diospyros pyrrhocarpa', family: 'Ebenaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 23-30 meters tall', habitat: 'Found in Lowland mixed dipterocarp forest.', description: 'Anang is a medium sized tree up to 23 m tall with alternate, stalked oblong-elliptic to oblong-obovate leaves up to 30 cm long and rusty hairs on young midribs.', fact: 'Anang produces brown, hairy fruits that are sweet and edible, while its dense wood—known as black ebony—is prized for durability.' },
+      { id: 'SF-03', num: 3, commonName: 'Antipolo', scientificName: 'Artocarpus blancoi', family: 'Moraceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 15-30 meters tall', habitat: 'Found in Lowland forest and thickets.', description: 'Antipolo is a medium-sized, evergreen, dioecious tree that exudes white latex when wounded, with very large leaves (20-60 cm long).', fact: 'Antipolo City in Rizal derived its name from the Antipolo tree that was once abundant in the area; its bark extracts also show antimicrobial properties.' },
+      { id: 'SF-04', num: 4, commonName: 'Bagtikan', scientificName: 'Parashorea malaanonan', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 60 meters tall', habitat: 'Found in lowland mixed Dipterocarp forest.', description: 'Bagtikan is a large emergent dipterocarp tree native to the Philippines and northeast Sabah, growing up to 60 meters tall.', fact: 'Bagtikan was once an essential commercial timber for plywood in historic Philippine homes and grows faster than many other dipterocarps.' },
+      { id: 'SF-05', num: 5, commonName: 'Balobo', scientificName: 'Diplodiscus paniculatus', family: 'Malvaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 20-80 meters tall', habitat: 'Commonly found in primary forests at low and medium elevations.', description: 'Balobo is an endemic forest tree species in the Philippines valued for both timber and versatile non-timber forest uses.', fact: 'The seeds of the Balobo tree are edible when boiled, and its fibrous inner bark has traditionally been used to weave sturdy ropes.' },
+      { id: 'SF-06', num: 6, commonName: 'Banuyo', scientificName: 'Wallaceodendron celebicum', family: 'Fabaceae', uses: 'Timber', status: 'Native', iucn: 'Near Threatened', dao: 'Other Threatened Species', height: 'Up to 45 meters tall', habitat: 'Commonly found in Subtropical/Tropical Moist Lowland.', description: 'Banuyo is a flowering tree in the legume family native to the Philippines and Sulawesi, the sole species in genus Wallaceodendron.', fact: 'Banuyo is commonly known as the honey tree because of its association with wild honeybees and tolerates coastal saline soils to prevent erosion.' },
+      { id: 'SF-07', num: 7, commonName: 'Batete', scientificName: 'Prioria alternifolia', family: 'Fabaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 15-32 meters tall', habitat: 'Commonly found in Subtropical/Tropical Moist Lowland.', description: 'Batete is a Philippine legume tree having an aromatic sap used in making incense and reddish-brown oily wood used in cabinet work and furniture.', fact: 'Batete produces distinctive flattened legume seed pods that aid natural forest regeneration along lowland riverbanks.' },
+      { id: 'SF-08', num: 8, commonName: 'Bitaog', scientificName: 'Calophyllum inophyllum', family: 'Calophyllaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 25 meters tall', habitat: 'Commonly found in forests, inland wetlands, and coastal areas near shorelines.', description: 'Calophyllum inophyllum is a slow-growing, medium-sized evergreen tree with a spreading crown and sticky yellowish latex in all plant parts.', fact: 'The kernel of Bitaog seeds contains 70-75% oil (Tamanu oil), historically revered as sacred oil for skin healing and traditional lamps.' },
+      { id: 'SF-09', num: 9, commonName: 'Cacao', scientificName: 'Theobroma cacao', family: 'Malvaceae', uses: 'Food', status: 'Non-native', iucn: 'Data Deficient', dao: 'Other Wildlife Species', height: 'Up to 8-20 meters tall', habitat: 'Found in the understory of evergreen rainforests in humid tropical areas.', description: 'Cacao is a small evergreen tree with a globose crown widely cultivated in lowland tropical areas for its seed pods.', fact: 'Cacao flowers and fruits grow directly on the trunk and older branches (cauliflory); ancient Mayans and Aztecs used its seeds as currency.' },
+      { id: 'SF-10', num: 10, commonName: 'Caimito', scientificName: 'Chrysophyllum cainito', family: 'Sapotaceae', uses: 'Food', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 4-20 meters tall', habitat: 'Found in Humid woodlands at low to medium elevations.', description: 'Chrysophyllum cainito is an evergreen tree with a spreading crown and leaves that are glossy blue-green above and coppery beneath.', fact: 'Caimito is called Star Apple because its seeds form a star-shaped pattern when the fruit is sliced horizontally; ripe fruits are hand-harvested.' },
+      { id: 'SF-11', num: 11, commonName: 'Coconut', scientificName: 'Cocos nucifera', family: 'Arecaceae', uses: 'Multi-use', status: 'Native', iucn: 'Not Evaluated', dao: 'Other Wildlife Species', height: 'Up to 2-30 meters tall', habitat: 'Commonly found along tropical coastlines and well-drained alluvial plains.', description: 'Coconut is a single-stemmed evergreen palm tree providing food, drink, oil, fiber, timber, and thatch across tropical regions.', fact: 'Known as the Tree of Life, tall coconut palms can live 80-100 years and occasionally form rare calcium-carbonate coconut pearls inside the nut.' },
+      { id: 'SF-12', num: 12, commonName: 'Dao', scientificName: 'Dracontomelon dao', family: 'Anacardiaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Threatened Species', height: 'Up to 55 meters tall', habitat: 'Found in primary and secondary forests from sea level up to 500 meters.', description: 'Dracontomelon dao is a towering tree with dramatic plank buttresses up to 5 meters high and a straight cylindrical bole.', fact: 'Dao produces sour-sweet edible fruits and bursts into heavy flowering just before new bronze-colored foliage emerges.' },
+      { id: 'SF-13', num: 13, commonName: 'Dungon', scientificName: 'Heritiera sylvatica', family: 'Malvaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 45 meters tall', habitat: 'Grows in dry primary forests at low and medium altitudes in the Philippines.', description: 'Dungon is a large tree with a columnar bole, prominent buttressed base, simple leaves that are silvery-scaly beneath, and winged fruits.', fact: 'Dungon is renowned for extraordinarily tough, durable timber and silvery-scaly leaf undersides that shimmer in forest breezes.' },
+      { id: 'SF-14', num: 14, commonName: 'Eugenia', scientificName: 'Syzygium myrtifolium', family: 'Myrtaceae', uses: 'Ornamental', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 8 meters tall', habitat: 'Commonly found in lowland forests near coastal areas and ridge forests up to 900m.', description: 'Syzygium myrtifolium is an evergreen shrub or small tree cultivated across Southeast Asia for its vibrant reddish-brown young foliage.', fact: 'Also called Redbud, its young leaves flush bright crimson-bronze and its small berries ripen from red to deep purple-black.' },
+      { id: 'SF-15', num: 15, commonName: 'Gisok-gisok', scientificName: 'Hopea philippinensis', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Endangered', dao: 'Critically Endangered', height: 'Up to 30 meters tall', habitat: 'Found in evergreen non-seasonal hill forests up to 500 meters elevation.', description: 'Hopea philippinensis is a small to medium Philippine dipterocarp supported by buttress roots and valued for merawan timber.', fact: 'Gisok-gisok is a Critically Endangered Philippine dipterocarp pollinated by forest insects in evergreen hill habitats.' },
+      { id: 'SF-16', num: 16, commonName: 'Gubas', scientificName: 'Endospermum peltatum', family: 'Euphorbiaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 35 meters tall', habitat: 'Fairly common in humid primary and secondary forests up to 640 meters.', description: 'Gubas is a fast-growing tree valued for its light, soft sesendok timber and edible oil-bearing seeds.', fact: 'Because Gubas regenerates rapidly in sunlit clearings, it is widely used in native Philippine reforestation projects.' },
+      { id: 'SF-17', num: 17, commonName: 'Hagakhak', scientificName: 'Dipterocarpus validus', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 50 meters tall', habitat: 'Found in primary and secondary lowland forests and along riverbanks.', description: 'Dipterocarpus validus is a large tropical dipterocarp with a tall straight trunk, buttress roots, and aromatic oleo-resin.', fact: 'Hagakhak fruits have two enlarged wing-like calyx lobes that spin like helicopter blades to disperse seeds in the wind.' },
+      { id: 'SF-18', num: 18, commonName: 'Kalantas', scientificName: 'Toona calantas', family: 'Meliaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Data Deficient', height: 'Up to 25 meters tall', habitat: 'Found in primary rainforests and seasonally dry forests at low to medium elevations.', description: 'Kalantas, also called Philippine cedar, is a deciduous tree in the mahogany family with reddish, fragrant timber.', fact: 'Kalantas wood carries a lasting cedar aroma prized for musical instruments, fine carvings, and native reforestation.' },
+      { id: 'SF-19', num: 19, commonName: 'Kalumpit', scientificName: 'Terminalia microcarpa', family: 'Combretaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 10-40 meters tall', habitat: 'Found in Primary Forests at low elevations.', description: 'Terminalia microcarpa is a semideciduous tree with buttresses at the base and small, fleshy plum-like fruits.', fact: 'Kalumpit fruits can be eaten fresh or made into preserves, while its bark contains roughly 42% natural tannins.' },
+      { id: 'SF-20', num: 20, commonName: 'Kamagong', scientificName: 'Diospyros blancoi', family: 'Ebenaceae', uses: 'Wood wares', status: 'Native', iucn: 'Near Threatened', dao: 'Other Wildlife Species', height: 'Up to 18-33 meters tall', habitat: 'Found in Secondary Forest at low and medium elevations.', description: 'Mabolo, velvet apple, or kamagong is a slow-growing evergreen tree in the ebony family with glossy leaves and a dark furrowed trunk.', fact: 'Kamagong yields ultra-dense ironwood (Philippine ebony) and velvety reddish-brown mabolo fruits with sweet cream-colored flesh.' },
+      { id: 'SF-21', num: 21, commonName: 'Katmon', scientificName: 'Dillenia philippinensis', family: 'Dilleniaceae', uses: 'Food ingredient', status: 'Native', iucn: 'Near Threatened', dao: 'Other Wildlife Species', height: 'Up to 17 meters tall', habitat: 'Found in primary forests and more open secondary forests.', description: 'Katmon is an endemic Philippine evergreen tree with large toothed leaves and conspicuous white flowers.', fact: 'Katmon fruits are enclosed in thick, crisp sepals with a refreshing green-apple tartness used in traditional Filipino dishes.' },
+      { id: 'SF-22', num: 22, commonName: 'Lamog', scientificName: 'Planchonia spectabilis', family: 'Lecythidaceae', uses: 'Timber', status: 'Native', iucn: 'Near Threatened', dao: 'Other Wildlife Species', height: 'Up to 20 meters tall', habitat: 'Commonly found in humid areas near rivers, streams, and swamps.', description: 'Lamog is a native tree reaching 20 meters tall with dark brown bark and leaves that turn brilliant red as they mature.', fact: 'Unlike most tropical evergreens, Lamog leaves turn vibrant crimson-red before shedding and produce brush-like pink-and-white flowers.' },
+      { id: 'SF-23', num: 23, commonName: 'Large leaf mahogany', scientificName: 'Swietenia macrophylla', family: 'Meliaceae', uses: 'Timber, furniture', status: 'Non-native', iucn: 'Endangered', dao: 'Other Wildlife Species', height: 'Up to 30-40 meters tall', habitat: 'Found in mixed hardwood forests and along riverbanks with deep alluvial soils.', description: 'Large-leaf mahogany is a tall tree with pinnate leaves and large woody capsules containing winged seeds.', fact: 'Its winged seeds autorotate as they fall, enabling wind dispersal up to 500 meters away from the parent tree.' },
+      { id: 'SF-24', num: 24, commonName: 'Mangga', scientificName: 'Mangifera indica', family: 'Anacardiaceae', uses: 'Food', status: 'Non-native', iucn: 'Data Deficient', dao: 'Other Wildlife Species', height: 'Up to 10-45 meters tall', habitat: 'Found in tropical and subtropical regions from sea level to 1,200 meters.', description: 'Mangifera indica is a large, spreading evergreen fruit tree with a dense dark-green crown and deep taproot.', fact: 'Over 1,000 mango cultivars exist worldwide; its deep taproot and dense surface roots help it thrive through dry seasons.' },
+      { id: 'SF-25', num: 25, commonName: 'Marang banguhan', scientificName: 'Artocarpus odoratissimus', family: 'Moraceae', uses: 'Food', status: 'Non-native', iucn: 'Near Threatened', dao: 'Other Wildlife Species', height: 'Up to 25 meters tall', habitat: 'Found in secondary and evergreen forests with sandy-clay soils.', description: 'Marang banguhan is an evergreen fruit tree with a straight trunk and large spiny fruits filled with fragrant sweet arils.', fact: 'Prized across Mindanao and Borneo for its intensely aromatic, snow-white sweet pulp that ripens rapidly once harvested.' },
+      { id: 'SF-26', num: 26, commonName: 'Molave', scientificName: 'Vitex parviflora', family: 'Lamiaceae', uses: 'Furniture', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 30 meters tall', habitat: 'Found in monsoon forests experiencing distinct wet and dry seasons.', description: 'Molave is a deciduous hardwood tree with a wide-spreading crown, violet flower clusters, and exceptionally hard wood.', fact: 'Molave wood is so dense and resistant to rot and termites that it was historically used for railway ties, bridges, and heritage churches.' },
+      { id: 'SF-27', num: 27, commonName: 'Nangka', scientificName: 'Artocarpus heterophyllus', family: 'Moraceae', uses: 'Food, guitar making', status: 'Non-native', iucn: 'Not Evaluated', dao: 'Other Wildlife Species', height: 'Up to 25 meters tall', habitat: 'Found in tropical rainforests and evergreen forests.', description: 'Nangka (Jackfruit) is a fast-growing evergreen tree bearing the largest tree-borne fruit in the world.', fact: 'Nangka fruits grow directly from the main trunk and branches, and its golden-yellow heartwood is prized for making acoustic guitars.' },
+      { id: 'SF-28', num: 28, commonName: 'Bracteated noni', scientificName: 'Morinda citrifolia var. bracteata', family: 'Euphorbiaceae', uses: 'Medicine', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 2-6 meters tall', habitat: 'Found in coastal vegetation, lowland woodlands, and secondary forests.', description: 'An evergreen shrub or small tree with glossy large leaves, small white tubular flowers, and bumpy fleshy fruits.', fact: 'Bracteated noni has long been valued in traditional herbal remedies and produces natural yellow-red dyes from its root bark.' },
+      { id: 'SF-29', num: 29, commonName: 'Palasan', scientificName: 'Calamus maximus', family: 'Arecaceae', uses: 'Handicraft', status: 'Native', iucn: 'Not Evaluated', dao: 'Other Threatened Species', height: 'Climbing stems 50-100m long', habitat: 'Found in primary lowland forests.', description: 'A spiny, evergreen climbing rattan palm with long, slender flexible stems that climb high into the forest canopy.', fact: 'Palasan is one of the most sought-after rattan species in the Philippines for bentwood furniture, weaving, and basketry.' },
+      { id: 'SF-30', num: 30, commonName: 'Paper mulberry', scientificName: 'Broussonetia papyrifera', family: 'Moraceae', uses: 'Paper making', status: 'Non-native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 9-20 meters tall', habitat: 'Found in secondary forests, open woodlands, and forest edges.', description: 'A deciduous shrub or small tree with a broad crown, variable lobed leaves, and fibrous inner bark.', fact: 'Its strong inner bark fibers have been beaten and crafted into traditional handmade paper and barkcloth (tapa) for centuries.' },
+      { id: 'SF-31', num: 31, commonName: 'Santol', scientificName: 'Sandoricum koetjape', family: 'Meliaceae', uses: 'Food', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 25-50 meters tall', habitat: 'Found in Lowland dipterocarp forest and tropical rainforest.', description: 'Santol is a tall tropical tree with a broad shady crown, three-part compound leaves, and velvety golden-yellow fruits.', fact: 'Santol trees begin flowering 5-7 years after germination and bear sweet-tart fruits enjoyed fresh or preserved into jams.' },
+      { id: 'SF-32', num: 32, commonName: 'Smooth narra', scientificName: 'Pterocarpus indicus forma indicus', family: 'Fabaceae', uses: 'Furniture', status: 'Native', iucn: 'Endangered', dao: 'Vulnerable', height: 'Up to 33 meters tall', habitat: 'Found in Lowland dipterocarp forest and molave-type forest.', description: 'Smooth narra is a large, native Philippine hardwood tree with compound leaves, fragrant yellow flowers, and flat winged seed pods.', fact: 'As the National Tree of the Philippines, Smooth Narra is distinguished from Prickly Narra by its smooth, spineless disc-shaped seed pods.' },
+      { id: 'SF-33', num: 33, commonName: 'Tangisang-bayawak', scientificName: 'Ficus variegata', family: 'Moraceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 30-40 meters tall', habitat: 'Found in Lowland and mixed dipterocarp forests.', description: 'Tangisang-bayawak is a large tropical fig tree with smooth grayish bark and clusters of figs growing directly on the trunk.', fact: 'Named after monitor lizards (bayawak) that reportedly slip on its smooth bark while trying to reach its trunk-borne figs.' },
+      { id: 'SF-34', num: 34, commonName: 'Tanguile', scientificName: 'Rubroshorea polysperma', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 50 meters tall', habitat: 'Found in Evergreen mixed dipterocarp forests.', description: 'Tanguile is a towering evergreen Philippine hardwood with prominent buttresses and rich reddish-brown timber.', fact: 'Known globally as Philippine Mahogany, Tanguile seedlings require deep forest shade before emerging into the sunlit upper canopy.' },
+      { id: 'SF-35', num: 35, commonName: 'Tibig', scientificName: 'Ficus nota', family: 'Moraceae', uses: 'Minor construction', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 4-8 meters tall', habitat: 'Found in Lowland dipterocarp forests and along forest streams.', description: 'Tibig is a small to medium evergreen fig tree bearing dense clusters of sweet yellowish figs along its trunk and main branches.', fact: 'Tibig stems store clean, drinkable water used as a survival source in the forest, while its figs nourish birds and fruit bats.' },
+      { id: 'SF-36', num: 36, commonName: 'White lauan', scientificName: 'Pentacme contorta', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 50 meters tall', habitat: 'Found in Lowland dipterocarp forests.', description: 'White Lauan is an endemic Philippine evergreen hardwood with a straight cylindrical trunk, buttress roots, and winged seeds.', fact: 'White Lauan occurs naturally only in the Philippines and relies on propeller-like winged fruits to disperse across forest ridges.' },
+      { id: 'SF-37', num: 37, commonName: 'White nato', scientificName: 'Planchonella macrantha', family: 'Sapotaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 40 meters tall', habitat: 'Found in Lowland tropical evergreen forests.', description: 'White Nato is a large evergreen hardwood with elongated leaves clustered at branch tips and rounded greenish-yellow fruits.', fact: 'Valued for fine cabinetmaking and carving, White Nato also produces fleshy fruits with sweet edible pulp for forest wildlife.' },
+      { id: 'SF-38', num: 38, commonName: 'Yakal-kaliot', scientificName: 'Hopea malibato', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Critically Endangered', height: 'Up to 36 meters tall', habitat: 'Found in Primary evergreen dipterocarp forests.', description: 'Yakal-kaliot is an endemic Philippine evergreen hardwood known for extraordinarily dense, heavy, and weather-resistant timber.', fact: 'Endemic to the Philippines, Yakal-kaliot wood is prized for heavy structural engineering including bridges, wharves, and ships.' },
+      { id: 'SF-39', num: 39, commonName: 'Yakal-saplungan', scientificName: 'Hopea plagata', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 55 meters tall', habitat: 'Found in Lowland dipterocarp forests.', description: 'Yakal-saplungan is a giant evergreen dipterocarp reaching 55 meters tall with heavy structural timber and winged seeds.', fact: 'Standing up to 55 meters high, Yakal-saplungan anchors the upper canopy structure and biodiversity of lowland tropical forests.' }
+    ];
+
+    /* ---------------------------------------------------------
+       3. APP STATE & INITIAL HISTORY DATA
+       --------------------------------------------------------- */
+    let currentTab = 'home';
+    let currentSheetTreeId = 'SF-32';
+    let currentPlaqueTreeId = 'SF-01';
+    let historyFilter = 'all';
+    let savedTreeIds = new Set(['SF-01', 'SF-20', 'SF-32']);
+    let liveCameraActive = false;
+    let cameraStream = null;
+    let cameraScanInterval = null;
+    let isFullScreenMobile = false;
+
+    let activityHistory = [
+      { treeId: 'SF-32', action: 'Scanned', group: 'TODAY', time: '9:41 AM' },
+      { treeId: 'SF-23', action: 'Searched', group: 'TODAY', time: '8:15 AM' },
+      { treeId: 'SF-26', action: 'Scanned', group: 'YESTERDAY', time: '4:02 PM' },
+      { treeId: 'SF-20', action: 'Saved', group: 'YESTERDAY', time: '2:30 PM' },
+      { treeId: 'SF-01', action: 'Scanned', group: 'EARLIER', time: 'Nov 14' }
+    ];
+
+    /* ---------------------------------------------------------
+       6. WORKABLE REAL CAMERA & PHOTO QR SCANNER (Multi-Pass jsQR)
+       --------------------------------------------------------- */
+    function playScanSuccessChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.24);
+      } catch (e) {}
+    }
+
+    function resolveQrTextToTree(rawText) {
+      if (!rawText) return null;
+      const clean = rawText.trim();
+      const upper = clean.toUpperCase();
+
+      // Match SCANIFLORA:SF-XX:Name or SF-XX
+      const idMatch = upper.match(/SF-\d{2,3}/);
+      if (idMatch) {
+        const foundById = TREES_DB.find(t => t.id.toUpperCase() === idMatch[0]);
+        if (foundById) return foundById;
+      }
+
+      // Match common name or scientific name substring
+      const foundByName = TREES_DB.find(t =>
+        clean.toLowerCase().includes(t.commonName.toLowerCase()) ||
+        clean.toLowerCase().includes(t.scientificName.toLowerCase())
+      );
+      return foundByName || null;
+    }
+
+    function handleDecodedQrString(rawText) {
+      const matchedTree = resolveQrTextToTree(rawText);
+      if (matchedTree) {
+        playScanSuccessChime();
+        stopLiveCameraScanner();
+        logTreeActivity(matchedTree.id, 'Scanned');
+        showToast(`Decoded ${matchedTree.id}: ${matchedTree.commonName}`);
+        openTreeStorySheet(matchedTree.id);
+      } else {
+        stopLiveCameraScanner();
+        showToast(`QR Detected: "${rawText.slice(0, 34)}"`);
+      }
+    }
+
+    function runJsQrWithContrastBoost(imageData) {
+      if (typeof jsQR !== 'function') return null;
+
+      // 1. Direct scan with both normal and inverted luminance
+      const direct = jsQR(imageData.data, imageData.width, imageData.height, {
+        inversionAttempts: 'attemptBoth'
+      });
+      if (direct && direct.data) return direct.data;
+
+      // 2. Adaptive high-contrast binarization pass (sharpens dark-green/glare QR tags)
+      const data = imageData.data;
+      const len = data.length;
+      let minLum = 255;
+      let maxLum = 0;
+      const lum = new Uint8Array(len / 4);
+
+      for (let i = 0, p = 0; i < len; i += 4, p++) {
+        // Weight green & red channels so forest green #0D4829 reads distinctly dark
+        const l = (data[i] * 0.35 + data[i + 1] * 0.55 + data[i + 2] * 0.10) | 0;
+        lum[p] = l;
+        if (l < minLum) minLum = l;
+        if (l > maxLum) maxLum = l;
+      }
+
+      if (maxLum - minLum > 30) {
+        const threshold = (minLum + maxLum) * 0.52;
+        const boosted = new Uint8ClampedArray(len);
+        for (let i = 0, p = 0; i < len; i += 4, p++) {
+          const val = lum[p] < threshold ? 0 : 255;
+          boosted[i] = val;
+          boosted[i + 1] = val;
+          boosted[i + 2] = val;
+          boosted[i + 3] = 255;
+        }
+        const boostedResult = jsQR(boosted, imageData.width, imageData.height, {
+          inversionAttempts: 'attemptBoth'
+        });
+        if (boostedResult && boostedResult.data) return boostedResult.data;
+      }
+
+      return null;
+    }
+
+    async function decodeQrFromSource(source, srcWidth, srcHeight, isLiveFrame = false) {
+      if (!srcWidth || !srcHeight) return null;
+
+      // Try native hardware BarcodeDetector first if supported
+      if ('BarcodeDetector' in window) {
+        try {
+          if (!window._sfBarcodeDetector) {
+            window._sfBarcodeDetector = new BarcodeDetector({ formats: ['qr_code'] });
+          }
+          const barcodes = await window._sfBarcodeDetector.detect(source);
+          if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+            return barcodes[0].rawValue;
+          }
+        } catch (e) {}
+      }
+
+      const canvas = document.getElementById('scanner-canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      const scanRegion = (sx, sy, sw, sh, maxDim) => {
+        const scale = Math.min(1, maxDim / Math.max(sw, sh));
+        const dw = Math.max(1, Math.round(sw * scale));
+        const dh = Math.max(1, Math.round(sh * scale));
+        canvas.width = dw;
+        canvas.height = dh;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, dw, dh);
+        ctx.drawImage(source, sx, sy, sw, sh, 0, 0, dw, dh);
+        const imgData = ctx.getImageData(0, 0, dw, dh);
+        return runJsQrWithContrastBoost(imgData);
+      };
+
+      // Pass 1: Full frame scaled to 880px
+      let found = scanRegion(0, 0, srcWidth, srcHeight, 880);
+      if (found) return found;
+
+      // Pass 2: Center 68% reticle crop (catches QR plaques framed inside the viewfinder)
+      const cropW = Math.round(srcWidth * 0.68);
+      const cropH = Math.round(srcHeight * 0.68);
+      const cropX = Math.round((srcWidth - cropW) / 2);
+      const cropY = Math.round((srcHeight - cropH) / 2);
+      found = scanRegion(cropX, cropY, cropW, cropH, 680);
+      if (found) return found;
+
+      // Extra passes for static uploaded photos (smaller scale + tighter center crop)
+      if (!isLiveFrame) {
+        found = scanRegion(0, 0, srcWidth, srcHeight, 480);
+        if (found) return found;
+
+        const tightW = Math.round(srcWidth * 0.45);
+        const tightH = Math.round(srcHeight * 0.45);
+        const tightX = Math.round((srcWidth - tightW) / 2);
+        const tightY = Math.round((srcHeight - tightH) / 2);
+        found = scanRegion(tightX, tightY, tightW, tightH, 520);
+        if (found) return found;
+      }
+
+      return null;
+    }
+
+    async function toggleLiveCameraScanner() {
+      if (liveCameraActive) {
+        stopLiveCameraScanner();
+        return;
+      }
+
+      const video = document.getElementById('scanner-video');
+      const idlePrompt = document.getElementById('camera-idle-prompt');
+      const camLabel = document.getElementById('live-cam-label');
+      const statusText = document.getElementById('scanner-status-text');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Camera unavailable in this browser — use Scan QR Photo');
+        return;
+      }
+
+      try {
+        statusText.textContent = 'Starting rear camera...';
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          },
+          audio: false
+        });
+        video.srcObject = cameraStream;
+        await video.play();
+
+        liveCameraActive = true;
+        video.classList.remove('hidden');
+        if (idlePrompt) idlePrompt.classList.add('hidden');
+        if (camLabel) camLabel.textContent = 'Stop Camera';
+        statusText.textContent = 'Scanning live camera for ScaniFlora QR...';
+
+        let isScanningFrame = false;
+        cameraScanInterval = setInterval(async () => {
+          if (!liveCameraActive || isScanningFrame || video.readyState < 2) return;
+          isScanningFrame = true;
+          try {
+            const decoded = await decodeQrFromSource(video, video.videoWidth, video.videoHeight, true);
+            if (decoded && liveCameraActive) {
+              handleDecodedQrString(decoded);
+            }
+          } finally {
+            isScanningFrame = false;
+          }
+        }, 180);
+      } catch (err) {
+        statusText.textContent = 'Camera permission denied — use Scan QR Photo';
+        showToast('Camera access blocked; try Scan QR Photo');
+      }
+    }
+
+    function stopLiveCameraScanner() {
+      liveCameraActive = false;
+      if (cameraScanInterval) {
+        clearInterval(cameraScanInterval);
+        cameraScanInterval = null;
+      }
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById('scanner-video');
+      const idlePrompt = document.getElementById('camera-idle-prompt');
+      const camLabel = document.getElementById('live-cam-label');
+      const statusText = document.getElementById('scanner-status-text');
+      if (video) video.classList.add('hidden');
+      if (idlePrompt) idlePrompt.classList.remove('hidden');
+      if (camLabel) camLabel.textContent = 'Start Camera';
+      if (statusText) statusText.textContent = 'Point camera at a ScaniFlora QR plaque';
+    }
+
+    async function handleQrImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const statusText = document.getElementById('scanner-status-text');
+      if (statusText) statusText.textContent = 'Analyzing photo for QR code...';
+
+      try {
+        let decoded = null;
+        if ('createImageBitmap' in window) {
+          const bitmap = await createImageBitmap(file);
+          decoded = await decodeQrFromSource(bitmap, bitmap.width, bitmap.height, false);
+          bitmap.close();
+        } else {
+          decoded = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+              const img = new Image();
+              img.onload = async function() {
+                resolve(await decodeQrFromSource(img, img.width, img.height, false));
+              };
+              img.onerror = () => resolve(null);
+              img.src = e.target.result;
+            };
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(file);
+          });
+        }
+
+        if (decoded) {
+          if (statusText) statusText.textContent = 'QR Code decoded!';
+          handleDecodedQrString(decoded);
+        } else {
+          if (statusText) statusText.textContent = 'No QR code found — try closer or brighter lighting';
+          showToast('No QR code detected — ensure the QR is clear & centered');
+        }
+      } catch (err) {
+        if (statusText) statusText.textContent = 'Point camera at a ScaniFlora QR plaque';
+        showToast('Could not read image file');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function toggleViewportFit() {
+      const shell = document.getElementById('phone-app-shell');
+      const btn = document.getElementById('viewport-fit-btn');
+      isFullScreenMobile = !isFullScreenMobile;
+      if (isFullScreenMobile) {
+        shell.classList.add('fullscreen-mobile-mode');
+        if (btn) btn.textContent = 'Fit Mode: Full Screen Mobile';
+      } else {
+        shell.classList.remove('fullscreen-mobile-mode');
+        if (btn) btn.textContent = 'Fit Mode: Phone Frame (412px)';
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function dismissSplashScreen(targetTab = null) {
+      const splash = document.getElementById('splash-screen');
+      if (splash) {
+        splash.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => splash.classList.add('hidden'), 300);
+      }
+      if (targetTab) {
+        switchTab(targetTab);
+      }
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+
+      // Stop camera if navigating away from Scan tab
+      if (tabName !== 'scan' && liveCameraActive) {
+        stopLiveCameraScanner();
+      }
+
+      // Hide all tab screens
+      document.querySelectorAll('.tab-screen').forEach(el => el.classList.add('hidden'));
+      const activeScreen = document.getElementById('tab-screen-' + tabName);
+      if (activeScreen) activeScreen.classList.remove('hidden');
+
+      // Reset scroll position
+      const viewport = document.getElementById('app-scroll-viewport');
+      if (viewport) viewport.scrollTop = 0;
+
+      // Update Top Header Screen Badge
+      const badgeLabels = {
+        home: 'Home',
+        trees: 'History',
+        scan: 'Scan QR',
+        qrtag: 'QR Tag',
+        brand: 'Explore'
+      };
+      const headerBadge = document.getElementById('header-screen-badge');
+      if (headerBadge) headerBadge.textContent = badgeLabels[tabName] || 'Home';
+
+      // Update Bottom Nav Active Colors
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        btn.classList.remove('text-sf-dark', 'font-extrabold');
+        btn.classList.add('text-neutral-400', 'font-semibold');
+      });
+
+      const navMap = {
+        home: 'bnav-home',
+        trees: 'bnav-trees',
+        qrtag: 'bnav-slot4',
+        brand: 'bnav-brand'
+      };
+      if (navMap[tabName]) {
+        const activeBtn = document.getElementById(navMap[tabName]);
+        if (activeBtn) {
+          activeBtn.classList.remove('text-neutral-400', 'font-semibold');
+          activeBtn.classList.add('text-sf-dark', 'font-extrabold');
+        }
+      }
+
+      const scanCircle = document.getElementById('bnav-scan-circle');
+      if (scanCircle) {
+        if (tabName === 'scan') {
+          scanCircle.classList.add('ring-4', 'ring-sf-light/60', 'bg-sf-mid');
+          scanCircle.classList.remove('bg-sf-dark');
+        } else {
+          scanCircle.classList.remove('ring-4', 'ring-sf-light/60', 'bg-sf-mid');
+          scanCircle.classList.add('bg-sf-dark');
+        }
+      }
+
+      if (tabName === 'trees') renderHistoryScreen();
+      if (tabName === 'home') renderHomeRecentScans();
+      if (tabName === 'qrtag') renderSelectedTreePlaque(currentPlaqueTreeId);
+    }
+
+    /* ---------------------------------------------------------
+       5. HOME RECENT SCANS & HISTORY TIMELINE RENDERING
+       --------------------------------------------------------- */
+    function updateAllCounters() {
+      const uniqueFamilies = new Set(TREES_DB.map(t => t.family));
+      const scannedCount = activityHistory.filter(h => h.action === 'Scanned').length;
+
+      const elSpecies = document.getElementById('home-stat-species');
+      const elFamilies = document.getElementById('home-stat-families');
+      const elScanned = document.getElementById('home-stat-scanned');
+      const elTotal = document.getElementById('overview-total-species');
+
+      if (elSpecies) elSpecies.textContent = TREES_DB.length;
+      if (elFamilies) elFamilies.textContent = uniqueFamilies.size;
+      if (elScanned) elScanned.textContent = scannedCount;
+      if (elTotal) elTotal.textContent = TREES_DB.length;
+    }
+
+    function logTreeActivity(treeId, action) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      activityHistory.unshift({
+        treeId,
+        action,
+        group: 'TODAY',
+        time: timeStr
+      });
+      updateAllCounters();
+      renderHomeRecentScans();
+      renderHistoryScreen();
+    }
+
+    function renderHomeRecentScans() {
+      const container = document.getElementById('home-recent-scans-list');
+      if (!container) return;
+
+      const recentItems = activityHistory.slice(0, 4);
+      if (recentItems.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 text-center border border-neutral-200/80 text-xs text-neutral-500">
+            No recent scans yet. Tap <strong>Scan Tree QR Tag</strong> above to begin!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = recentItems.map(item => {
+        const tree = TREES_DB.find(t => t.id === item.treeId) || TREES_DB[0];
+        return `
+          <div onclick="openTreeStorySheet('${tree.id}')" class="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-xs hover:border-sf-mid transition flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-sf-tint text-sf-dark flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h4 class="text-xs font-extrabold text-sf-black truncate">${tree.commonName}</h4>
+                <p class="text-[11px] italic text-neutral-500 truncate">${tree.scientificName}</p>
+                <p class="text-[10px] text-sf-mid font-semibold mt-0.5">${item.action} &bull; ${item.time}</p>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setHistoryFilter(filter) {
+      historyFilter = filter;
+      ['all', 'scanned', 'searched', 'saved'].forEach(f => {
+        const btn = document.getElementById('hist-filter-' + f);
+        if (!btn) return;
+        if (f === filter) {
+          btn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-sf-black text-white shrink-0 transition';
+        } else {
+          btn.className = 'px-4 py-2 rounded-full text-xs font-semibold bg-[#EAEEEA] text-neutral-700 hover:bg-neutral-200 shrink-0 transition';
+        }
+      });
+      renderHistoryScreen();
+    }
+
+    function clearScanHistory() {
+      activityHistory = [];
+      updateAllCounters();
+      renderHomeRecentScans();
+      renderHistoryScreen();
+      showToast('Scan history cleared');
+    }
+
+    function renderHistoryScreen() {
+      const container = document.getElementById('history-timeline-container');
+      if (!container) return;
+
+      const query = (document.getElementById('history-search-input')?.value || '').toLowerCase().trim();
+
+      const filtered = activityHistory.filter(item => {
+        const tree = TREES_DB.find(t => t.id === item.treeId);
+        if (!tree) return false;
+        if (historyFilter !== 'all' && item.action.toLowerCase() !== historyFilter) return false;
+        if (query) {
+          const hay = `${tree.commonName} ${tree.scientificName} ${tree.id}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 text-center border border-neutral-200 text-xs text-neutral-500">
+            No matching history records found.
+          </div>
+        `;
+        return;
+      }
+
+      const groups = ['TODAY', 'YESTERDAY', 'EARLIER'];
+      container.innerHTML = groups.map(grp => {
+        const itemsInGroup = filtered.filter(i => i.group === grp);
+        if (itemsInGroup.length === 0) return '';
+
+        const cardsHtml = itemsInGroup.map(item => {
+          const tree = TREES_DB.find(t => t.id === item.treeId) || TREES_DB[0];
+          const iconSvg = item.action === 'Searched'
+            ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`
+            : item.action === 'Saved'
+            ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`
+            : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke-linecap="round"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>`;
+
+          return `
+            <div onclick="openTreeStorySheet('${tree.id}')" class="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-xs hover:border-sf-mid transition flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[#EAEEEA] text-sf-dark flex items-center justify-center shrink-0">
+                  ${iconSvg}
+                </div>
+                <div class="min-w-0">
+                  <h4 class="text-xs font-extrabold text-sf-black truncate">${tree.commonName}</h4>
+                  <p class="text-[11px] italic text-neutral-500 truncate">${tree.scientificName}</p>
+                  <p class="text-[10px] text-neutral-400 font-semibold mt-0.5">${item.action} &bull; ${item.time}</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-neutral-400 block px-1">${grp}</span>
+            <div class="space-y-2">${cardsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function triggerInstantDemoScan() {
+      const randomTree = TREES_DB[Math.floor(Math.random() * TREES_DB.length)];
+      playScanSuccessChime();
+      logTreeActivity(randomTree.id, 'Scanned');
+      showToast(`Demo Scan: ${randomTree.id} (${randomTree.commonName})`);
+      openTreeStorySheet(randomTree.id);
+    }
+
+    /* ---------------------------------------------------------
+       7. QR PLAQUE STUDIO (Select Tree, Add New Tree, Print & Test Scan)
+       --------------------------------------------------------- */
+    function populatePlaqueTreeSelect() {
+      const select = document.getElementById('plaque-tree-select');
+      if (!select) return;
+      select.innerHTML = TREES_DB.map(t =>
+        `<option value="${t.id}" ${t.id === currentPlaqueTreeId ? 'selected' : ''}>${t.id} — ${t.commonName} (${t.scientificName})</option>`
+      ).join('');
+    }
+
+    function openQrStudioMode(mode) {
+      const selPanel = document.getElementById('qr-studio-select-panel');
+      const addPanel = document.getElementById('qr-studio-add-panel');
+      const selBtn = document.getElementById('qrmode-select-btn');
+      const addBtn = document.getElementById('qrmode-add-btn');
+
+      if (mode === 'add') {
+        selPanel.classList.add('hidden');
+        addPanel.classList.remove('hidden');
+        addBtn.className = 'px-2.5 py-1 rounded-lg bg-sf-dark text-white transition';
+        selBtn.className = 'px-2.5 py-1 rounded-lg text-neutral-600 transition';
+      } else {
+        addPanel.classList.add('hidden');
+        selPanel.classList.remove('hidden');
+        selBtn.className = 'px-2.5 py-1 rounded-lg bg-sf-dark text-white transition';
+        addBtn.className = 'px-2.5 py-1 rounded-lg text-neutral-600 transition';
+      }
+    }
+
+    function renderSelectedTreePlaque(treeId) {
+      currentPlaqueTreeId = treeId || currentPlaqueTreeId;
+      const tree = TREES_DB.find(t => t.id === currentPlaqueTreeId) || TREES_DB[0];
+
+      const qrContainer = document.getElementById('plaque-qr-container');
+      const elCommon = document.getElementById('plaque-common-name');
+      const elSci = document.getElementById('plaque-sci-name');
+      const elFam = document.getElementById('plaque-family-name');
+      const elTag = document.getElementById('plaque-tag-code');
+      const elMeta = document.getElementById('plaque-status-meta');
+
+      if (qrContainer) qrContainer.innerHTML = generateStylizedPlaqueQrSVG(tree);
+      if (elCommon) elCommon.textContent = tree.commonName;
+      if (elSci) elSci.textContent = tree.scientificName;
+      if (elFam) elFam.textContent = `Family: ${tree.family} • Use: ${tree.uses}`;
+      if (elTag) elTag.textContent = `TAG: ${tree.id}`;
+      if (elMeta) elMeta.textContent = `${tree.status.toUpperCase()} • ${tree.iucn.toUpperCase()}`;
+    }
+
+    function handleCreateNewTree(event) {
+      event.preventDefault();
+      const common = document.getElementById('new-tree-common').value.trim();
+      const sci = document.getElementById('new-tree-sci').value.trim();
+      const fam = document.getElementById('new-tree-fam').value.trim();
+      const use = document.getElementById('new-tree-use').value.trim();
+      const fact = document.getElementById('new-tree-fact').value.trim();
+
+      const nextNum = TREES_DB.length + 1;
+      const nextId = `SF-${String(nextNum).padStart(2, '0')}`;
+
+      const newTree = {
+        id: nextId,
+        num: nextNum,
+        commonName: common,
+        scientificName: sci,
+        family: fam,
+        uses: use,
+        status: 'Native',
+        iucn: 'Least Concern',
+        dao: 'Other Wildlife Species',
+        height: 'Up to 25-35 meters tall',
+        habitat: 'Tropical lowland and park botanical reserve.',
+        description: `${common} (${sci}) is a newly cataloged tree species in the ${fam} family registered in ScaniFlora.`,
+        fact
+      };
+
+      TREES_DB.push(newTree);
+      currentPlaqueTreeId = nextId;
+      populatePlaqueTreeSelect();
+      renderSelectedTreePlaque(nextId);
+      updateAllCounters();
+      openQrStudioMode('select');
+      event.target.reset();
+      showToast(`Created ${nextId}: ${common} QR Plaque`);
+    }
+
+    function simulateScanFromPlaqueStudio() {
+      playScanSuccessChime();
+      logTreeActivity(currentPlaqueTreeId, 'Scanned');
+      openTreeStorySheet(currentPlaqueTreeId);
+    }
+
+    /* ---------------------------------------------------------
+       8. SLIDE-UP TREE STORY & PROFILE SHEET
+       --------------------------------------------------------- */
+    function getStatusBadgeClasses(statusText) {
+      const s = (statusText || '').toLowerCase();
+      if (s.includes('critically')) return 'bg-red-50 text-red-700 border-red-200';
+      if (s.includes('endangered')) return 'bg-orange-50 text-orange-700 border-orange-200';
+      if (s.includes('vulnerable') || s.includes('threatened')) return 'bg-amber-50 text-amber-800 border-amber-200';
+      return 'bg-sf-tint text-sf-dark border-sf-mid/30';
+    }
+
+    function openTreeStorySheet(treeId) {
+      const tree = TREES_DB.find(t => t.id === treeId) || TREES_DB[0];
+      currentSheetTreeId = tree.id;
+
+      document.getElementById('sheet-tag-id').textContent = tree.id;
+      document.getElementById('sheet-geo-badge').textContent = tree.status;
+      document.getElementById('sheet-common-name').textContent = tree.commonName;
+      document.getElementById('sheet-sci-name').textContent = tree.scientificName;
+      document.getElementById('sheet-family-name').textContent = `Family: ${tree.family}`;
+      document.getElementById('sheet-height').textContent = tree.height;
+      document.getElementById('sheet-uses').textContent = tree.uses;
+      document.getElementById('sheet-habitat').textContent = tree.habitat;
+      document.getElementById('sheet-description').textContent = tree.description;
+      document.getElementById('sheet-fact').textContent = tree.fact;
+
+      const iucnBadge = document.getElementById('sheet-iucn-badge');
+      iucnBadge.textContent = tree.iucn;
+      iucnBadge.className = `inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${getStatusBadgeClasses(tree.iucn)}`;
+
+      const daoBadge = document.getElementById('sheet-dao-badge');
+      daoBadge.textContent = tree.dao;
+      daoBadge.className = `inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${getStatusBadgeClasses(tree.dao)}`;
+
+      updateSheetSaveButtonState();
+
+      const backdrop = document.getElementById('tree-profile-backdrop');
+      const sheet = document.getElementById('tree-profile-sheet');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function closeTreeProfileSheet() {
+      const backdrop = document.getElementById('tree-profile-backdrop');
+      const sheet = document.getElementById('tree-profile-sheet');
+      backdrop.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 280);
+    }
+
+    function updateSheetSaveButtonState() {
+      const btn = document.getElementById('sheet-save-btn');
+      if (!btn) return;
+      const isSaved = savedTreeIds.has(currentSheetTreeId);
+      btn.innerHTML = isSaved
+        ? `<svg class="w-4 h-4 text-sf-mid fill-current" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`
+        : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`;
+    }
+
+    function toggleSaveCurrentTree() {
+      if (savedTreeIds.has(currentSheetTreeId)) {
+        savedTreeIds.delete(currentSheetTreeId);
+        showToast('Removed from saved collection');
+      } else {
+        savedTreeIds.add(currentSheetTreeId);
+        logTreeActivity(currentSheetTreeId, 'Saved');
+        showToast('Saved to My Collection');
+      }
+      updateSheetSaveButtonState();
+    }
+
+    function speakCurrentTreeStory() {
+      const tree = TREES_DB.find(t => t.id === currentSheetTreeId) || TREES_DB[0];
+      startAudioGuideForTree(tree.id);
+    }
+
+    function openCurrentTreeInQrStudio() {
+      closeTreeProfileSheet();
+      currentPlaqueTreeId = currentSheetTreeId;
+      populatePlaqueTreeSelect();
+      switchTab('qrtag');
+    }
+
+    /* ---------------------------------------------------------
+       9. EXPLORE FEATURES, OFFLINE LIBRARY & QUICK SEARCH MODALS
+       --------------------------------------------------------- */
+    function openUniversalModal(subtitle, title, bodyHtml) {
+      document.getElementById('umodal-subtitle').textContent = subtitle;
+      document.getElementById('umodal-title').textContent = title;
+      document.getElementById('umodal-body').innerHTML = bodyHtml;
+      document.getElementById('universal-modal').classList.remove('hidden');
+    }
+
+    function closeUniversalModal() {
+      document.getElementById('universal-modal').classList.add('hidden');
+    }
+
+    function openQuickSearchModal() {
+      const body = `
+        <input id="modal-quick-search-input" type="text" oninput="filterQuickSearchList()" placeholder="Search 39 species by name, family, or SF-ID..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-neutral-200 text-xs font-medium focus:outline-none focus:border-sf-mid" />
+        <div id="modal-quick-search-results" class="space-y-2 pt-1"></div>
+      `;
+      openUniversalModal('BOTANICAL SEARCH', 'Find a Tree Species (39)', body);
+      filterQuickSearchList();
+    }
+
+    function filterQuickSearchList() {
+      const q = (document.getElementById('modal-quick-search-input')?.value || '').toLowerCase().trim();
+      const box = document.getElementById('modal-quick-search-results');
+      if (!box) return;
+
+      const matches = TREES_DB.filter(t =>
+        !q || `${t.id} ${t.commonName} ${t.scientificName} ${t.family} ${t.uses}`.toLowerCase().includes(q)
+      );
+
+      box.innerHTML = matches.map(t => `
+        <div onclick="closeUniversalModal(); logTreeActivity('${t.id}', 'Searched'); openTreeStorySheet('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200/80 hover:border-sf-mid flex items-center justify-between gap-2 cursor-pointer">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-sf-tint text-sf-dark">${t.id}</span>
+              <h4 class="text-xs font-extrabold text-sf-black truncate">${t.commonName}</h4>
+            </div>
+            <p class="text-[11px] italic text-neutral-500 truncate mt-0.5">${t.scientificName} &bull; ${t.family}</p>
+          </div>
+          <span class="text-[10px] font-bold text-sf-mid shrink-0">View &rarr;</span>
+        </div>
+      `).join('');
+    }
+
+    function openOfflineLibraryModal() {
+      const body = `
+        <div class="p-3 rounded-2xl bg-sf-tint text-sf-dark text-xs font-semibold flex items-center justify-between">
+          <span>All 39 species cached offline for zero-signal trails</span>
+          <span class="font-mono font-extrabold">100% READY</span>
+        </div>
+        <div class="space-y-2">
+          ${TREES_DB.map(t => `
+            <div onclick="closeUniversalModal(); openTreeStorySheet('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200/80 hover:border-sf-mid flex items-center justify-between gap-2 cursor-pointer">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-sf-dark text-white">${t.id}</span>
+                  <h4 class="text-xs font-extrabold text-sf-black truncate">${t.commonName}</h4>
+                </div>
+                <p class="text-[11px] italic text-neutral-500 truncate mt-0.5">${t.scientificName} &bull; ${t.status}</p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${getStatusBadgeClasses(t.iucn)}">${t.iucn}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      openUniversalModal('OFFLINE FIELD CACHE', 'Offline Botanical Library (39)', body);
+    }
+
+    function startAudioGuideForTree(treeId) {
+      const tree = TREES_DB.find(t => t.id === treeId) || TREES_DB[0];
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(
+          `${tree.commonName}, scientific name ${tree.scientificName}, from the family ${tree.family}. ${tree.description} Interesting fact: ${tree.fact}`
+        );
+        utter.rate = 0.96;
+        window.speechSynthesis.speak(utter);
+        showToast(`Playing audio story for ${tree.commonName}`);
+      } else {
+        showToast(`Audio story: ${tree.commonName} (${tree.scientificName})`);
+      }
+    }
+
+    function answerQuizQuestion(isCorrect, correctName) {
+      if (isCorrect) {
+        playScanSuccessChime();
+        showToast(`Correct! That is ${correctName}!`);
+      } else {
+        showToast(`Not quite — the right answer is ${correctName}.`);
+      }
+      setTimeout(() => openExploreFeatureModal('quiz'), 900);
+    }
+
+    function submitExploreReport(event) {
+      event.preventDefault();
+      closeUniversalModal();
+      showToast('Thank you! Botanical suggestion submitted for review.');
+    }
+
+    function openExploreFeatureModal(feature) {
+      if (feature === 'trail') {
+        const stops = ['SF-01', 'SF-32', 'SF-20', 'SF-26', 'SF-15', 'SF-12', 'SF-38']
+          .map(id => TREES_DB.find(t => t.id === id))
+          .filter(Boolean);
+
+        const body = `
+          <div class="rounded-2xl bg-gradient-to-br from-[#0F512E] to-[#082D19] p-4 text-white space-y-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-sf-light">ECOPARK HERITAGE LOOP • 1.4 KM</span>
+            <p class="text-xs text-white/85">Tap any tagged station along the trail to inspect its tree profile.</p>
+          </div>
+          <div class="space-y-2">
+            ${stops.map((t, idx) => `
+              <div onclick="closeUniversalModal(); openTreeStorySheet('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200 flex items-center justify-between cursor-pointer hover:border-sf-mid">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-sf-dark text-white font-mono text-xs font-extrabold flex items-center justify-center">${idx + 1}</span>
+                  <div>
+                    <h4 class="text-xs font-extrabold text-sf-black">${t.commonName} <span class="font-mono text-sf-mid">(${t.id})</span></h4>
+                    <p class="text-[11px] italic text-neutral-500">${t.scientificName}</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-sf-dark">&rarr;</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        openUniversalModal('INTERACTIVE ROUTE', 'Tagged Tree Trail Map', body);
+      } else if (feature === 'collection') {
+        const savedList = TREES_DB.filter(t => savedTreeIds.has(t.id));
+        const body = `
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-3 rounded-2xl bg-sf-tint border border-sf-mid/30">
+              <p class="text-lg">&#127793;</p>
+              <p class="text-[10px] font-extrabold text-sf-dark mt-1">Trail Starter</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-sf-tint border border-sf-mid/30">
+              <p class="text-lg">&#127795;</p>
+              <p class="text-[10px] font-extrabold text-sf-dark mt-1">Native Steward</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-sf-tint border border-sf-mid/30">
+              <p class="text-lg">&#128737;&#65039;</p>
+              <p class="text-[10px] font-extrabold text-sf-dark mt-1">Red List Ally</p>
+            </div>
+          </div>
+          <h4 class="text-xs font-extrabold text-sf-black pt-1">Saved Trees (${savedList.length})</h4>
+          <div class="space-y-2">
+            ${savedList.length ? savedList.map(t => `
+              <div onclick="closeUniversalModal(); openTreeStorySheet('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200 flex items-center justify-between cursor-pointer">
+                <div>
+                  <h5 class="text-xs font-extrabold text-sf-black">${t.commonName} (${t.id})</h5>
+                  <p class="text-[11px] italic text-neutral-500">${t.scientificName}</p>
+                </div>
+                <span class="text-xs font-bold text-sf-mid">Open</span>
+              </div>
+            `).join('') : '<p class="text-xs text-neutral-500">Bookmark any tree from its profile sheet to add it here.</p>'}
+          </div>
+        `;
+        openUniversalModal('BADGES & BOOKMARKS', 'My Botanical Collection', body);
+      } else if (feature === 'quiz') {
+        const shuffled = [...TREES_DB].sort(() => 0.5 - Math.random());
+        const target = shuffled[0];
+        const choices = [target, shuffled[1], shuffled[2]].sort(() => 0.5 - Math.random());
+
+        const body = `
+          <div class="p-4 rounded-2xl bg-sf-dark text-white space-y-2">
+            <span class="text-[10px] font-mono uppercase text-sf-light">BOTANICAL CLUE</span>
+            <p class="text-xs leading-relaxed">${target.fact}</p>
+          </div>
+          <p class="text-xs font-extrabold text-sf-black">Which tree species matches this story?</p>
+          <div class="space-y-2">
+            ${choices.map(c => `
+              <button onclick="answerQuizQuestion(${c.id === target.id}, '${target.commonName.replace(/'/g, "\\'")}')" class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sf-tint border border-neutral-200 transition">
+                <p class="text-xs font-extrabold text-sf-black">${c.commonName}</p>
+                <p class="text-[11px] italic text-neutral-500">${c.scientificName}</p>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        openUniversalModal('BOTANICAL CHALLENGE', 'Tree Knowledge Quiz', body);
+      } else if (feature === 'audio') {
+        const featuredAudio = ['SF-01', 'SF-32', 'SF-20', 'SF-26', 'SF-10', 'SF-21']
+          .map(id => TREES_DB.find(t => t.id === id))
+          .filter(Boolean);
+
+        const body = `
+          <p class="text-xs text-neutral-600">Tap any species below to listen to its narrated botanical field story.</p>
+          <div class="space-y-2">
+            ${featuredAudio.map(t => `
+              <div onclick="startAudioGuideForTree('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200 hover:border-sf-mid flex items-center justify-between cursor-pointer">
+                <div>
+                  <h4 class="text-xs font-extrabold text-sf-black">${t.commonName} (${t.id})</h4>
+                  <p class="text-[11px] italic text-neutral-500">${t.scientificName}</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-sf-tint text-sf-dark font-extrabold text-[11px]">&#9654; Play</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        openUniversalModal('VOICE NARRATION', 'Audio Tree Stories', body);
+      } else if (feature === 'report') {
+        const body = `
+          <form onsubmit="submitExploreReport(event)" class="space-y-3">
+            <div>
+              <label class="text-[10px] font-bold uppercase text-neutral-500">Tree Tag ID (Optional)</label>
+              <input type="text" placeholder="e.g., SF-32" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-white border border-neutral-200 text-xs" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold uppercase text-neutral-500">Issue Type</label>
+              <select class="w-full mt-1 px-3 py-2.5 rounded-xl bg-white border border-neutral-200 text-xs font-semibold">
+                <option>Damaged or missing physical QR plaque</option>
+                <option>Suggest botanical detail or local name</option>
+                <option>Report fallen tree or trail hazard</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold uppercase text-neutral-500">Details</label>
+              <textarea required rows="3" placeholder="Share what you observed..." class="w-full mt-1 px-3 py-2.5 rounded-xl bg-white border border-neutral-200 text-xs"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-sf-dark text-white font-extrabold text-xs">
+              Submit Botanical Report
+            </button>
+          </form>
+        `;
+        openUniversalModal('COMMUNITY STEWARDSHIP', 'Report & Suggest', body);
+      }
+    }
+
+    /* ---------------------------------------------------------
+       10. INITIALIZE APPLICATION ON LOAD
+       --------------------------------------------------------- */
+    function initScaniFloraApp() {
+      updateAllCounters();
+      renderHomeRecentScans();
+      renderHistoryScreen();
+      populatePlaqueTreeSelect();
+      renderSelectedTreePlaque(currentPlaqueTreeId);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initScaniFloraApp);
+    } else {
+      initScaniFloraApp();
+    }
+  </script>
+</body>
+</html>
