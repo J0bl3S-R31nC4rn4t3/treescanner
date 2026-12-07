@@ -288,7 +288,7 @@
       <div id="splash-screen" class="absolute inset-0 z-50 bg-gradient-to-b from-[#092C19] via-[#0D4829] to-[#072314] text-white flex flex-col items-center justify-between p-6 select-none transition-opacity duration-300">
         <div class="w-full flex items-center justify-between text-[11px] text-sf-light/80 font-mono">
           <span>SCANIFLORA v2.5</span>
-          <span>39 SPECIES • GLOBAL DB</span>
+          <span>39 SPECIES • CSU ECOPARK</span>
         </div>
 
         <div class="flex flex-col items-center text-center my-auto max-w-xs">
@@ -375,7 +375,6 @@
 
         <!-- =====================================================
              TAB 1: HOME SCREEN
-             - Top Hero Card, 3 Stat Cards, Global Botanical & Conservation Overview, and Recent Scans History
              ===================================================== -->
         <section id="tab-screen-home" class="tab-screen p-4 pb-8 space-y-4">
 
@@ -425,7 +424,7 @@
               <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 mt-0.5">FAMILIES</p>
             </div>
             <div onclick="switchTab('trees')" class="bg-white rounded-2xl p-3 text-center border border-neutral-200/80 shadow-xs cursor-pointer hover:border-sf-mid transition">
-              <p id="home-stat-scanned" class="text-xl font-extrabold text-sf-black font-mono">5</p>
+              <p id="home-stat-scanned" class="text-xl font-extrabold text-sf-black font-mono">3</p>
               <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 mt-0.5">SCANNED</p>
             </div>
           </div>
@@ -434,7 +433,7 @@
           <div class="bg-white rounded-[28px] p-4 border border-neutral-200/80 shadow-xs space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sf-mid block">BOTANICAL DATABASE</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sf-mid block">CSU ECOPARK DATABASE</span>
                 <h3 class="text-base font-serif font-bold text-sf-dark leading-snug">
                   Global Botanical &amp; Conservation Overview
                 </h3>
@@ -452,54 +451,54 @@
                 </p>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Critically Endangered</span>
-                  <span class="font-mono font-bold text-red-600">2</span>
+                  <span id="iucn-count-cr" class="font-mono font-bold text-red-600">0</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Endangered</span>
-                  <span class="font-mono font-bold text-orange-600">2</span>
+                  <span id="iucn-count-en" class="font-mono font-bold text-orange-600">3</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Vulnerable</span>
-                  <span class="font-mono font-bold text-amber-600">6</span>
+                  <span id="iucn-count-vu" class="font-mono font-bold text-amber-600">2</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Near Threatened</span>
-                  <span class="font-mono font-bold text-sf-dark">5</span>
+                  <span id="iucn-count-nt" class="font-mono font-bold text-sf-dark">5</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Least Concern</span>
-                  <span class="font-mono font-bold text-sf-mid">18</span>
+                  <span id="iucn-count-lc" class="font-mono font-bold text-sf-mid">23</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Data Deficient / NE</span>
-                  <span class="font-mono font-bold text-neutral-500">6</span>
+                  <span id="iucn-count-dd" class="font-mono font-bold text-neutral-500">6</span>
                 </div>
               </div>
 
-              <!-- CONSERVATION STATUS COLUMN -->
+              <!-- CONSERVATION STATUS (DAO 2026-20) COLUMN -->
               <div class="p-3 rounded-2xl bg-[#F4F8F5] border border-sf-dark/10 space-y-1.5">
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-sf-dark border-b border-sf-dark/10 pb-1">
-                  CONSERVATION STATUS
+                  DAO 2026-20 STATUS
                 </p>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Critically Endangered</span>
-                  <span class="font-mono font-bold text-red-600">1</span>
+                  <span id="dao-count-cr" class="font-mono font-bold text-red-600">2</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Endangered</span>
-                  <span class="font-mono font-bold text-orange-600">1</span>
+                  <span id="dao-count-en" class="font-mono font-bold text-orange-600">0</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Vulnerable</span>
-                  <span class="font-mono font-bold text-amber-600">5</span>
+                  <span id="dao-count-vu" class="font-mono font-bold text-amber-600">8</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Other Threatened</span>
-                  <span class="font-mono font-bold text-sf-dark">3</span>
+                  <span id="dao-count-ots" class="font-mono font-bold text-sf-dark">3</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Other Wildlife Species</span>
-                  <span class="font-mono font-bold text-sf-mid">29</span>
+                  <span id="dao-count-ows" class="font-mono font-bold text-sf-mid">26</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="text-neutral-700 text-[11px]">Total Species</span>
@@ -672,7 +671,7 @@
 
           <!-- Select Existing Tree Dropdown -->
           <div id="qr-studio-select-panel" class="bg-white rounded-2xl p-3.5 border border-sf-dark/10 shadow-sm space-y-2">
-            <label class="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 block">
+            <label id="plaque-select-label" class="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 block">
               Choose Species for Weatherproof QR Plaque (39 Species)
             </label>
             <select id="plaque-tree-select" onchange="renderSelectedTreePlaque(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-sf-cream border border-sf-dark/15 text-xs font-bold text-sf-black focus:outline-none">
@@ -783,7 +782,7 @@
           <div class="space-y-3.5">
             <div>
               <h2 class="text-[26px] font-serif font-bold text-[#1C1C1C] tracking-tight leading-none">Explore</h2>
-              <p class="text-[13px] text-[#555E58] mt-1.5 font-medium">More ways to meet the trees around you.</p>
+              <p class="text-[13px] text-[#555E58] mt-1.5 font-medium">More ways to meet the trees around CSU Ecopark.</p>
             </div>
 
             <!-- 2x3 Grid -->
@@ -988,7 +987,7 @@
 
           <!-- Verified Source Footer -->
           <div class="p-3 rounded-2xl bg-neutral-100 text-[11px] text-neutral-600 flex items-center justify-between">
-            <span>Verified Botanical Record • IUCN / DAO 2026-20</span>
+            <span>CSU Ecopark Record • IUCN / DAO 2026-20</span>
             <button onclick="openCurrentTreeInQrStudio()" class="font-extrabold text-sf-dark underline">View QR Plaque</button>
           </div>
         </div>
@@ -1082,102 +1081,20 @@
   </div>
 
   <!-- =========================================================
-       APPLICATION JAVASCRIPT (LOGO, 39 SPECIES DB, QR ENGINE, UI)
+       APPLICATION JAVASCRIPT (39 SPECIES DB, QR ENGINE, QUIZ, UI)
        ========================================================= -->
   <script>
-    /* ---------------------------------------------------------
-       1. ACCURATE SCANIFLORA VECTOR LOGO FALLBACK GENERATOR
-       --------------------------------------------------------- */
-    function generateExactScaniFloraLogoSVG(options = {}) {
-      const { highlight = null, includeWordmark = false } = options;
-      const dim = (part) => (highlight && highlight !== part ? 'opacity="0.20"' : 'opacity="1"');
-
-      return `
-        <svg viewBox="0 0 ${includeWordmark ? '240 318' : '240 268'}" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
-          <g ${dim('frame')}>
-            <path d="M52 74 V33 C52 18.5 63.5 7 78 7 H162 C176.5 7 188 18.5 188 33 V74 H182.5 V42 H57.5 V74 Z" fill="#1C1C1C"/>
-            <rect x="49.5" y="63" width="2.5" height="9.5" rx="1.2" fill="#1C1C1C"/>
-            <circle cx="120" cy="17" r="2.1" fill="#FFFFFF"/>
-            <circle cx="93" cy="26.8" r="3.2" fill="#FFFFFF"/>
-            <rect x="104" y="25.2" width="32" height="3.2" rx="1.6" fill="#FFFFFF"/>
-            <path d="M52 193 V234 C52 248.5 63.5 260 78 260 H162 C176.5 260 188 248.5 188 234 V193 H182.5 V224 H57.5 V193 Z" fill="#1C1C1C"/>
-            <circle cx="120" cy="241.5" r="11.5" fill="#FFFFFF"/>
-          </g>
-          <g ${dim('reticle')}>
-            <path d="M56.5 108 V81 C56.5 72.5 63.5 65.5 72 65.5 H103" fill="none" stroke="#1C1C1C" stroke-width="5" stroke-linecap="butt"/>
-            <path d="M183.5 151 V178 C183.5 186.5 176.5 193.5 168 193.5 H137" fill="none" stroke="#1C1C1C" stroke-width="5" stroke-linecap="butt"/>
-          </g>
-          <g ${dim('canopy')}>
-            <rect x="92" y="89" width="15" height="15" fill="none" stroke="#0D4829" stroke-width="2.6"/>
-            <rect x="96" y="93" width="7" height="7" fill="#0D4829"/>
-            <rect x="133" y="89" width="15" height="15" fill="none" stroke="#0D4829" stroke-width="2.6"/>
-            <rect x="137" y="93" width="7" height="7" fill="#0D4829"/>
-            <rect x="92" y="130" width="15" height="15" fill="none" stroke="#0D4829" stroke-width="2.6"/>
-            <rect x="96" y="134" width="7" height="7" fill="#0D4829"/>
-            <g fill="#0D4829">
-              <rect x="110" y="88" width="3" height="6"/><rect x="116" y="88" width="3" height="3"/><rect x="122" y="88" width="3" height="6"/><rect x="127" y="88" width="3" height="3"/>
-              <rect x="113" y="91" width="3" height="6"/><rect x="119" y="94" width="6" height="3"/><rect x="127" y="94" width="3" height="6"/>
-              <rect x="110" y="97" width="6" height="3"/><rect x="116" y="100" width="6" height="4"/><rect x="125" y="100" width="5" height="3"/>
-              <rect x="110" y="103" width="3" height="4"/><rect x="122" y="103" width="3" height="6"/>
-              <rect x="91" y="107" width="6" height="3"/><rect x="100" y="107" width="4" height="6"/><rect x="107" y="107" width="6" height="3"/>
-              <rect x="115" y="107" width="5" height="5"/><rect x="125" y="107" width="5" height="4"/><rect x="133" y="107" width="6" height="3"/><rect x="142" y="107" width="6" height="4"/>
-              <rect x="91" y="112" width="4" height="6"/><rect x="97" y="113" width="3" height="5"/><rect x="104" y="113" width="6" height="4"/>
-              <rect x="112" y="112" width="4" height="6"/><rect x="118" y="113" width="6" height="4"/><rect x="127" y="113" width="4" height="6"/>
-              <rect x="134" y="112" width="5" height="5"/><rect x="141" y="113" width="7" height="4"/>
-              <rect x="91" y="120" width="7" height="4"/><rect x="101" y="119" width="5" height="6"/><rect x="109" y="119" width="5" height="4"/>
-              <rect x="116" y="119" width="8" height="5"/><rect x="126" y="120" width="4" height="5"/><rect x="132" y="119" width="7" height="4"/><rect x="142" y="119" width="6" height="6"/>
-              <rect x="95" y="125" width="5" height="3"/><rect x="103" y="125" width="4" height="3"/><rect x="111" y="125" width="4" height="6"/>
-              <rect x="118" y="125" width="5" height="4"/><rect x="125" y="126" width="6" height="4"/><rect x="134" y="125" width="6" height="4"/><rect x="143" y="126" width="5" height="4"/>
-              <rect x="110" y="132" width="4" height="6"/><rect x="116" y="130" width="6" height="4"/><rect x="124" y="132" width="4" height="7"/>
-              <rect x="130" y="131" width="9" height="9" fill="none" stroke="#0D4829" stroke-width="2.2"/>
-              <rect x="133" y="134" width="3" height="3"/>
-              <rect x="142" y="131" width="6" height="5"/><rect x="141" y="138" width="7" height="3"/>
-              <rect x="110" y="140" width="6" height="5"/><rect x="118" y="136" width="4" height="9"/><rect x="124" y="141" width="7" height="4"/>
-              <rect x="133" y="142" width="7" height="3"/><rect x="142" y="142" width="6" height="3"/>
-            </g>
-            <path d="M121 63 C115 71 115 79 120 85 C126 79 126 71 121 63 Z" fill="#3B9862"/>
-            <path d="M108 69 C106 75 108 82 113 85 C116 79 113 73 108 69 Z" fill="#78C090"/>
-            <path d="M133 69 C135 75 133 82 128 85 C125 79 128 73 133 69 Z" fill="#78C090"/>
-            <path d="M97 74 C96 80 99 86 105 87 C107 81 103 76 97 74 Z" fill="#3B9862"/>
-            <path d="M143 74 C144 80 141 86 135 87 C133 81 137 76 143 74 Z" fill="#3B9862"/>
-            <path d="M88 81 C88 85 91 88 96 88 C96 83 93 81 88 81 Z" fill="#78C090"/>
-            <path d="M152 81 C152 85 149 88 144 88 C144 83 147 81 152 81 Z" fill="#78C090"/>
-            <path d="M77 84 C77 92 83 96 90 95 C90 88 84 84 77 84 Z" fill="#0D4829"/>
-            <path d="M68 95 C71 101 77 103 83 101 C81 95 75 93 68 95 Z" fill="#3B9862"/>
-            <path d="M81 98 C83 103 87 105 92 104 C91 99 86 97 81 98 Z" fill="#3B9862"/>
-            <path d="M65 107 C69 113 76 114 81 110 C78 104 71 104 65 107 Z" fill="#78C090"/>
-            <path d="M77 112 C81 117 87 118 93 114 C89 109 82 109 77 112 Z" fill="#3B9862"/>
-            <path d="M61 119 C67 126 76 127 83 122 C78 115 69 115 61 119 Z" fill="#0D4829"/>
-            <path d="M76 125 C80 131 87 132 93 128 C89 122 82 122 76 125 Z" fill="#0D4829"/>
-            <path d="M68 134 C73 139 80 139 85 134 C81 129 74 130 68 134 Z" fill="#3B9862"/>
-            <path d="M73 144 C78 147 85 146 89 141 C84 137 77 139 73 144 Z" fill="#0D4829"/>
-            <path d="M81 152 C86 154 92 152 95 147 C90 144 84 147 81 152 Z" fill="#0D4829"/>
-            <path d="M90 158 C94 159 99 156 101 151 C96 149 92 153 90 158 Z" fill="#0D4829"/>
-            <path d="M163 84 C163 92 157 96 150 95 C150 88 156 84 163 84 Z" fill="#0D4829"/>
-            <path d="M172 95 C169 101 163 103 157 101 C159 95 165 93 172 95 Z" fill="#3B9862"/>
-            <path d="M159 98 C157 103 153 105 148 104 C149 99 154 97 159 98 Z" fill="#3B9862"/>
-            <path d="M175 107 C171 113 164 114 159 110 C162 104 169 104 175 107 Z" fill="#78C090"/>
-            <path d="M163 112 C159 117 153 118 147 114 C151 109 158 109 163 112 Z" fill="#3B9862"/>
-            <path d="M179 119 C173 126 164 127 157 122 C162 115 171 115 179 119 Z" fill="#3B9862"/>
-            <path d="M164 125 C160 131 153 132 147 128 C151 122 158 122 164 125 Z" fill="#0D4829"/>
-            <path d="M172 134 C167 139 160 139 155 134 C159 129 166 130 172 134 Z" fill="#3B9862"/>
-            <path d="M167 144 C162 147 155 146 151 141 C156 137 163 139 167 144 Z" fill="#0D4829"/>
-            <path d="M159 152 C154 154 148 152 145 147 C150 144 156 147 159 152 Z" fill="#0D4829"/>
-            <path d="M150 158 C146 159 141 156 139 151 C144 149 148 153 150 158 Z" fill="#0D4829"/>
-          </g>
-          <g ${dim('trunk')}>
-            <path d="M95 145 C100 147 104 150 106 154 C102 153 98 149 95 145 Z" fill="#0D4829"/>
-            <path d="M74 189 C91 183 107 183 113 176 C119 168 100 161 102 151 C104 143 118 141 138 146 C123 146 113 148 113 154 C113 161 132 166 125 177 C120 185 102 187 74 189 Z" fill="#0D4829"/>
-            <path d="M88 192 C98 188 106 186 112 182 C107 188 99 191 88 192 Z" fill="#0D4829"/>
-            <path d="M118 149 C128 147 138 150 146 144 C139 151 128 151 122 156 C118 159 135 165 132 175 C130 182 143 184 160 189 C141 186 129 184 123 178 C128 169 112 162 118 149 Z" fill="#3B9862"/>
-            <path d="M127 182 C134 186 142 189 150 192 C139 190 132 187 127 182 Z" fill="#3B9862"/>
-          </g>
-        </svg>
-      `;
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     /* ---------------------------------------------------------
-       1B. STYLIZED BRAND QR CODE WITH LEAF SPROUTS & CENTER 'S' BADGE
+       1. STYLIZED BRAND QR CODE WITH LEAF SPROUTS & CENTER 'S' BADGE
        --------------------------------------------------------- */
     function generateRealIsoQrSvg(payload, scale) {
       try {
@@ -1188,7 +1105,7 @@
           return qr.createSvgTag(scale || 4, 2);
         }
       } catch (e) {}
-      return '<div class="text-xs font-mono text-sf-dark p-4">QR: ' + payload + '</div>';
+      return '<div class="text-xs font-mono text-sf-dark p-4">QR: ' + escapeHtml(payload) + '</div>';
     }
 
     function generateStylizedPlaqueQrSVG(tree) {
@@ -1204,7 +1121,6 @@
           const offsetX = 25;
           const offsetY = 30;
           const modules = [];
-          // High-contrast dark palette so cameras & jsQR always read modules accurately
           const colors = ['#1C1C1C', '#0D4829'];
 
           const isFinderPattern = (r, c) =>
@@ -1231,7 +1147,6 @@
             }
           }
 
-          // Exact ISO 7:5:3 finder pattern proportions for reliable detection
           const renderFinder = (fx, fy) => {
             const s7 = (7 * cellSize).toFixed(2);
             const s5 = (5 * cellSize).toFixed(2);
@@ -1303,49 +1218,597 @@
     }
 
     /* ---------------------------------------------------------
-       2. COMPLETE 39 SPECIES GLOBAL BOTANICAL DATASET (SF-01 to SF-39)
+       2. COMPLETE 39 SPECIES CSU ECOPARK DATASET (SF-01 to SF-39)
        --------------------------------------------------------- */
-    let TREES_DB = [
-      { id: 'SF-01', num: 1, commonName: 'Almaciga', scientificName: 'Agathis dammara', family: 'Araucariaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Vulnerable', height: 'Up to 50-60 meters tall', habitat: 'Found in Montane forests of Luzon, Palawan, Visayas, and Mindanao, typically above 200 meters.', description: 'Almaciga is a large tree with a pyramidal crown and whorled branches, growing to a height of 50 to 60 meters, the trunk up to 3 meters in diameter with a smooth and graying bark exuding resin.', fact: 'Almaciga is considered the supreme ruler of the forest, the king among trees, believed to absorb the essence of nature and chosen historically as exclusive royal timber.' },
-      { id: 'SF-02', num: 2, commonName: 'Anang', scientificName: 'Diospyros pyrrhocarpa', family: 'Ebenaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 23-30 meters tall', habitat: 'Found in Lowland mixed dipterocarp forest.', description: 'Anang is a medium sized tree up to 23 m tall with alternate, stalked oblong-elliptic to oblong-obovate leaves up to 30 cm long and rusty hairs on young midribs.', fact: 'Anang produces brown, hairy fruits that are sweet and edible, while its dense wood—known as black ebony—is prized for durability.' },
-      { id: 'SF-03', num: 3, commonName: 'Antipolo', scientificName: 'Artocarpus blancoi', family: 'Moraceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 15-30 meters tall', habitat: 'Found in Lowland forest and thickets.', description: 'Antipolo is a medium-sized, evergreen, dioecious tree that exudes white latex when wounded, with very large leaves (20-60 cm long).', fact: 'Antipolo City in Rizal derived its name from the Antipolo tree that was once abundant in the area; its bark extracts also show antimicrobial properties.' },
-      { id: 'SF-04', num: 4, commonName: 'Bagtikan', scientificName: 'Parashorea malaanonan', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 60 meters tall', habitat: 'Found in lowland mixed Dipterocarp forest.', description: 'Bagtikan is a large emergent dipterocarp tree native to the Philippines and northeast Sabah, growing up to 60 meters tall.', fact: 'Bagtikan was once an essential commercial timber for plywood in historic Philippine homes and grows faster than many other dipterocarps.' },
-      { id: 'SF-05', num: 5, commonName: 'Balobo', scientificName: 'Diplodiscus paniculatus', family: 'Malvaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 20-80 meters tall', habitat: 'Commonly found in primary forests at low and medium elevations.', description: 'Balobo is an endemic forest tree species in the Philippines valued for both timber and versatile non-timber forest uses.', fact: 'The seeds of the Balobo tree are edible when boiled, and its fibrous inner bark has traditionally been used to weave sturdy ropes.' },
-      { id: 'SF-06', num: 6, commonName: 'Banuyo', scientificName: 'Wallaceodendron celebicum', family: 'Fabaceae', uses: 'Timber', status: 'Native', iucn: 'Near Threatened', dao: 'Other Threatened Species', height: 'Up to 45 meters tall', habitat: 'Commonly found in Subtropical/Tropical Moist Lowland.', description: 'Banuyo is a flowering tree in the legume family native to the Philippines and Sulawesi, the sole species in genus Wallaceodendron.', fact: 'Banuyo is commonly known as the honey tree because of its association with wild honeybees and tolerates coastal saline soils to prevent erosion.' },
-      { id: 'SF-07', num: 7, commonName: 'Batete', scientificName: 'Prioria alternifolia', family: 'Fabaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 15-32 meters tall', habitat: 'Commonly found in Subtropical/Tropical Moist Lowland.', description: 'Batete is a Philippine legume tree having an aromatic sap used in making incense and reddish-brown oily wood used in cabinet work and furniture.', fact: 'Batete produces distinctive flattened legume seed pods that aid natural forest regeneration along lowland riverbanks.' },
-      { id: 'SF-08', num: 8, commonName: 'Bitaog', scientificName: 'Calophyllum inophyllum', family: 'Calophyllaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 25 meters tall', habitat: 'Commonly found in forests, inland wetlands, and coastal areas near shorelines.', description: 'Calophyllum inophyllum is a slow-growing, medium-sized evergreen tree with a spreading crown and sticky yellowish latex in all plant parts.', fact: 'The kernel of Bitaog seeds contains 70-75% oil (Tamanu oil), historically revered as sacred oil for skin healing and traditional lamps.' },
-      { id: 'SF-09', num: 9, commonName: 'Cacao', scientificName: 'Theobroma cacao', family: 'Malvaceae', uses: 'Food', status: 'Non-native', iucn: 'Data Deficient', dao: 'Other Wildlife Species', height: 'Up to 8-20 meters tall', habitat: 'Found in the understory of evergreen rainforests in humid tropical areas.', description: 'Cacao is a small evergreen tree with a globose crown widely cultivated in lowland tropical areas for its seed pods.', fact: 'Cacao flowers and fruits grow directly on the trunk and older branches (cauliflory); ancient Mayans and Aztecs used its seeds as currency.' },
-      { id: 'SF-10', num: 10, commonName: 'Caimito', scientificName: 'Chrysophyllum cainito', family: 'Sapotaceae', uses: 'Food', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 4-20 meters tall', habitat: 'Found in Humid woodlands at low to medium elevations.', description: 'Chrysophyllum cainito is an evergreen tree with a spreading crown and leaves that are glossy blue-green above and coppery beneath.', fact: 'Caimito is called Star Apple because its seeds form a star-shaped pattern when the fruit is sliced horizontally; ripe fruits are hand-harvested.' },
-      { id: 'SF-11', num: 11, commonName: 'Coconut', scientificName: 'Cocos nucifera', family: 'Arecaceae', uses: 'Multi-use', status: 'Native', iucn: 'Not Evaluated', dao: 'Other Wildlife Species', height: 'Up to 2-30 meters tall', habitat: 'Commonly found along tropical coastlines and well-drained alluvial plains.', description: 'Coconut is a single-stemmed evergreen palm tree providing food, drink, oil, fiber, timber, and thatch across tropical regions.', fact: 'Known as the Tree of Life, tall coconut palms can live 80-100 years and occasionally form rare calcium-carbonate coconut pearls inside the nut.' },
-      { id: 'SF-12', num: 12, commonName: 'Dao', scientificName: 'Dracontomelon dao', family: 'Anacardiaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Threatened Species', height: 'Up to 55 meters tall', habitat: 'Found in primary and secondary forests from sea level up to 500 meters.', description: 'Dracontomelon dao is a towering tree with dramatic plank buttresses up to 5 meters high and a straight cylindrical bole.', fact: 'Dao produces sour-sweet edible fruits and bursts into heavy flowering just before new bronze-colored foliage emerges.' },
-      { id: 'SF-13', num: 13, commonName: 'Dungon', scientificName: 'Heritiera sylvatica', family: 'Malvaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 45 meters tall', habitat: 'Grows in dry primary forests at low and medium altitudes in the Philippines.', description: 'Dungon is a large tree with a columnar bole, prominent buttressed base, simple leaves that are silvery-scaly beneath, and winged fruits.', fact: 'Dungon is renowned for extraordinarily tough, durable timber and silvery-scaly leaf undersides that shimmer in forest breezes.' },
-      { id: 'SF-14', num: 14, commonName: 'Eugenia', scientificName: 'Syzygium myrtifolium', family: 'Myrtaceae', uses: 'Ornamental', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 8 meters tall', habitat: 'Commonly found in lowland forests near coastal areas and ridge forests up to 900m.', description: 'Syzygium myrtifolium is an evergreen shrub or small tree cultivated across Southeast Asia for its vibrant reddish-brown young foliage.', fact: 'Also called Redbud, its young leaves flush bright crimson-bronze and its small berries ripen from red to deep purple-black.' },
-      { id: 'SF-15', num: 15, commonName: 'Gisok-gisok', scientificName: 'Hopea philippinensis', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Endangered', dao: 'Critically Endangered', height: 'Up to 30 meters tall', habitat: 'Found in evergreen non-seasonal hill forests up to 500 meters elevation.', description: 'Hopea philippinensis is a small to medium Philippine dipterocarp supported by buttress roots and valued for merawan timber.', fact: 'Gisok-gisok is a Critically Endangered Philippine dipterocarp pollinated by forest insects in evergreen hill habitats.' },
-      { id: 'SF-16', num: 16, commonName: 'Gubas', scientificName: 'Endospermum peltatum', family: 'Euphorbiaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 35 meters tall', habitat: 'Fairly common in humid primary and secondary forests up to 640 meters.', description: 'Gubas is a fast-growing tree valued for its light, soft sesendok timber and edible oil-bearing seeds.', fact: 'Because Gubas regenerates rapidly in sunlit clearings, it is widely used in native Philippine reforestation projects.' },
-      { id: 'SF-17', num: 17, commonName: 'Hagakhak', scientificName: 'Dipterocarpus validus', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 50 meters tall', habitat: 'Found in primary and secondary lowland forests and along riverbanks.', description: 'Dipterocarpus validus is a large tropical dipterocarp with a tall straight trunk, buttress roots, and aromatic oleo-resin.', fact: 'Hagakhak fruits have two enlarged wing-like calyx lobes that spin like helicopter blades to disperse seeds in the wind.' },
-      { id: 'SF-18', num: 18, commonName: 'Kalantas', scientificName: 'Toona calantas', family: 'Meliaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Data Deficient', height: 'Up to 25 meters tall', habitat: 'Found in primary rainforests and seasonally dry forests at low to medium elevations.', description: 'Kalantas, also called Philippine cedar, is a deciduous tree in the mahogany family with reddish, fragrant timber.', fact: 'Kalantas wood carries a lasting cedar aroma prized for musical instruments, fine carvings, and native reforestation.' },
-      { id: 'SF-19', num: 19, commonName: 'Kalumpit', scientificName: 'Terminalia microcarpa', family: 'Combretaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 10-40 meters tall', habitat: 'Found in Primary Forests at low elevations.', description: 'Terminalia microcarpa is a semideciduous tree with buttresses at the base and small, fleshy plum-like fruits.', fact: 'Kalumpit fruits can be eaten fresh or made into preserves, while its bark contains roughly 42% natural tannins.' },
-      { id: 'SF-20', num: 20, commonName: 'Kamagong', scientificName: 'Diospyros blancoi', family: 'Ebenaceae', uses: 'Wood wares', status: 'Native', iucn: 'Near Threatened', dao: 'Other Wildlife Species', height: 'Up to 18-33 meters tall', habitat: 'Found in Secondary Forest at low and medium elevations.', description: 'Mabolo, velvet apple, or kamagong is a slow-growing evergreen tree in the ebony family with glossy leaves and a dark furrowed trunk.', fact: 'Kamagong yields ultra-dense ironwood (Philippine ebony) and velvety reddish-brown mabolo fruits with sweet cream-colored flesh.' },
-      { id: 'SF-21', num: 21, commonName: 'Katmon', scientificName: 'Dillenia philippinensis', family: 'Dilleniaceae', uses: 'Food ingredient', status: 'Native', iucn: 'Near Threatened', dao: 'Other Wildlife Species', height: 'Up to 17 meters tall', habitat: 'Found in primary forests and more open secondary forests.', description: 'Katmon is an endemic Philippine evergreen tree with large toothed leaves and conspicuous white flowers.', fact: 'Katmon fruits are enclosed in thick, crisp sepals with a refreshing green-apple tartness used in traditional Filipino dishes.' },
-      { id: 'SF-22', num: 22, commonName: 'Lamog', scientificName: 'Planchonia spectabilis', family: 'Lecythidaceae', uses: 'Timber', status: 'Native', iucn: 'Near Threatened', dao: 'Other Wildlife Species', height: 'Up to 20 meters tall', habitat: 'Commonly found in humid areas near rivers, streams, and swamps.', description: 'Lamog is a native tree reaching 20 meters tall with dark brown bark and leaves that turn brilliant red as they mature.', fact: 'Unlike most tropical evergreens, Lamog leaves turn vibrant crimson-red before shedding and produce brush-like pink-and-white flowers.' },
-      { id: 'SF-23', num: 23, commonName: 'Large leaf mahogany', scientificName: 'Swietenia macrophylla', family: 'Meliaceae', uses: 'Timber, furniture', status: 'Non-native', iucn: 'Endangered', dao: 'Other Wildlife Species', height: 'Up to 30-40 meters tall', habitat: 'Found in mixed hardwood forests and along riverbanks with deep alluvial soils.', description: 'Large-leaf mahogany is a tall tree with pinnate leaves and large woody capsules containing winged seeds.', fact: 'Its winged seeds autorotate as they fall, enabling wind dispersal up to 500 meters away from the parent tree.' },
-      { id: 'SF-24', num: 24, commonName: 'Mangga', scientificName: 'Mangifera indica', family: 'Anacardiaceae', uses: 'Food', status: 'Non-native', iucn: 'Data Deficient', dao: 'Other Wildlife Species', height: 'Up to 10-45 meters tall', habitat: 'Found in tropical and subtropical regions from sea level to 1,200 meters.', description: 'Mangifera indica is a large, spreading evergreen fruit tree with a dense dark-green crown and deep taproot.', fact: 'Over 1,000 mango cultivars exist worldwide; its deep taproot and dense surface roots help it thrive through dry seasons.' },
-      { id: 'SF-25', num: 25, commonName: 'Marang banguhan', scientificName: 'Artocarpus odoratissimus', family: 'Moraceae', uses: 'Food', status: 'Non-native', iucn: 'Near Threatened', dao: 'Other Wildlife Species', height: 'Up to 25 meters tall', habitat: 'Found in secondary and evergreen forests with sandy-clay soils.', description: 'Marang banguhan is an evergreen fruit tree with a straight trunk and large spiny fruits filled with fragrant sweet arils.', fact: 'Prized across Mindanao and Borneo for its intensely aromatic, snow-white sweet pulp that ripens rapidly once harvested.' },
-      { id: 'SF-26', num: 26, commonName: 'Molave', scientificName: 'Vitex parviflora', family: 'Lamiaceae', uses: 'Furniture', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 30 meters tall', habitat: 'Found in monsoon forests experiencing distinct wet and dry seasons.', description: 'Molave is a deciduous hardwood tree with a wide-spreading crown, violet flower clusters, and exceptionally hard wood.', fact: 'Molave wood is so dense and resistant to rot and termites that it was historically used for railway ties, bridges, and heritage churches.' },
-      { id: 'SF-27', num: 27, commonName: 'Nangka', scientificName: 'Artocarpus heterophyllus', family: 'Moraceae', uses: 'Food, guitar making', status: 'Non-native', iucn: 'Not Evaluated', dao: 'Other Wildlife Species', height: 'Up to 25 meters tall', habitat: 'Found in tropical rainforests and evergreen forests.', description: 'Nangka (Jackfruit) is a fast-growing evergreen tree bearing the largest tree-borne fruit in the world.', fact: 'Nangka fruits grow directly from the main trunk and branches, and its golden-yellow heartwood is prized for making acoustic guitars.' },
-      { id: 'SF-28', num: 28, commonName: 'Bracteated noni', scientificName: 'Morinda citrifolia var. bracteata', family: 'Euphorbiaceae', uses: 'Medicine', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 2-6 meters tall', habitat: 'Found in coastal vegetation, lowland woodlands, and secondary forests.', description: 'An evergreen shrub or small tree with glossy large leaves, small white tubular flowers, and bumpy fleshy fruits.', fact: 'Bracteated noni has long been valued in traditional herbal remedies and produces natural yellow-red dyes from its root bark.' },
-      { id: 'SF-29', num: 29, commonName: 'Palasan', scientificName: 'Calamus maximus', family: 'Arecaceae', uses: 'Handicraft', status: 'Native', iucn: 'Not Evaluated', dao: 'Other Threatened Species', height: 'Climbing stems 50-100m long', habitat: 'Found in primary lowland forests.', description: 'A spiny, evergreen climbing rattan palm with long, slender flexible stems that climb high into the forest canopy.', fact: 'Palasan is one of the most sought-after rattan species in the Philippines for bentwood furniture, weaving, and basketry.' },
-      { id: 'SF-30', num: 30, commonName: 'Paper mulberry', scientificName: 'Broussonetia papyrifera', family: 'Moraceae', uses: 'Paper making', status: 'Non-native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 9-20 meters tall', habitat: 'Found in secondary forests, open woodlands, and forest edges.', description: 'A deciduous shrub or small tree with a broad crown, variable lobed leaves, and fibrous inner bark.', fact: 'Its strong inner bark fibers have been beaten and crafted into traditional handmade paper and barkcloth (tapa) for centuries.' },
-      { id: 'SF-31', num: 31, commonName: 'Santol', scientificName: 'Sandoricum koetjape', family: 'Meliaceae', uses: 'Food', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 25-50 meters tall', habitat: 'Found in Lowland dipterocarp forest and tropical rainforest.', description: 'Santol is a tall tropical tree with a broad shady crown, three-part compound leaves, and velvety golden-yellow fruits.', fact: 'Santol trees begin flowering 5-7 years after germination and bear sweet-tart fruits enjoyed fresh or preserved into jams.' },
-      { id: 'SF-32', num: 32, commonName: 'Smooth narra', scientificName: 'Pterocarpus indicus forma indicus', family: 'Fabaceae', uses: 'Furniture', status: 'Native', iucn: 'Endangered', dao: 'Vulnerable', height: 'Up to 33 meters tall', habitat: 'Found in Lowland dipterocarp forest and molave-type forest.', description: 'Smooth narra is a large, native Philippine hardwood tree with compound leaves, fragrant yellow flowers, and flat winged seed pods.', fact: 'As the National Tree of the Philippines, Smooth Narra is distinguished from Prickly Narra by its smooth, spineless disc-shaped seed pods.' },
-      { id: 'SF-33', num: 33, commonName: 'Tangisang-bayawak', scientificName: 'Ficus variegata', family: 'Moraceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 30-40 meters tall', habitat: 'Found in Lowland and mixed dipterocarp forests.', description: 'Tangisang-bayawak is a large tropical fig tree with smooth grayish bark and clusters of figs growing directly on the trunk.', fact: 'Named after monitor lizards (bayawak) that reportedly slip on its smooth bark while trying to reach its trunk-borne figs.' },
-      { id: 'SF-34', num: 34, commonName: 'Tanguile', scientificName: 'Rubroshorea polysperma', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 50 meters tall', habitat: 'Found in Evergreen mixed dipterocarp forests.', description: 'Tanguile is a towering evergreen Philippine hardwood with prominent buttresses and rich reddish-brown timber.', fact: 'Known globally as Philippine Mahogany, Tanguile seedlings require deep forest shade before emerging into the sunlit upper canopy.' },
-      { id: 'SF-35', num: 35, commonName: 'Tibig', scientificName: 'Ficus nota', family: 'Moraceae', uses: 'Minor construction', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 4-8 meters tall', habitat: 'Found in Lowland dipterocarp forests and along forest streams.', description: 'Tibig is a small to medium evergreen fig tree bearing dense clusters of sweet yellowish figs along its trunk and main branches.', fact: 'Tibig stems store clean, drinkable water used as a survival source in the forest, while its figs nourish birds and fruit bats.' },
-      { id: 'SF-36', num: 36, commonName: 'White lauan', scientificName: 'Pentacme contorta', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 50 meters tall', habitat: 'Found in Lowland dipterocarp forests.', description: 'White Lauan is an endemic Philippine evergreen hardwood with a straight cylindrical trunk, buttress roots, and winged seeds.', fact: 'White Lauan occurs naturally only in the Philippines and relies on propeller-like winged fruits to disperse across forest ridges.' },
-      { id: 'SF-37', num: 37, commonName: 'White nato', scientificName: 'Planchonella macrantha', family: 'Sapotaceae', uses: 'Timber', status: 'Native', iucn: 'Least Concern', dao: 'Other Wildlife Species', height: 'Up to 40 meters tall', habitat: 'Found in Lowland tropical evergreen forests.', description: 'White Nato is a large evergreen hardwood with elongated leaves clustered at branch tips and rounded greenish-yellow fruits.', fact: 'Valued for fine cabinetmaking and carving, White Nato also produces fleshy fruits with sweet edible pulp for forest wildlife.' },
-      { id: 'SF-38', num: 38, commonName: 'Yakal-kaliot', scientificName: 'Hopea malibato', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Critically Endangered', height: 'Up to 36 meters tall', habitat: 'Found in Primary evergreen dipterocarp forests.', description: 'Yakal-kaliot is an endemic Philippine evergreen hardwood known for extraordinarily dense, heavy, and weather-resistant timber.', fact: 'Endemic to the Philippines, Yakal-kaliot wood is prized for heavy structural engineering including bridges, wharves, and ships.' },
-      { id: 'SF-39', num: 39, commonName: 'Yakal-saplungan', scientificName: 'Hopea plagata', family: 'Dipterocarpaceae', uses: 'Timber', status: 'Native', iucn: 'Vulnerable', dao: 'Least Concern', height: 'Up to 55 meters tall', habitat: 'Found in Lowland dipterocarp forests.', description: 'Yakal-saplungan is a giant evergreen dipterocarp reaching 55 meters tall with heavy structural timber and winged seeds.', fact: 'Standing up to 55 meters high, Yakal-saplungan anchors the upper canopy structure and biodiversity of lowland tropical forests.' }
+    const CSU_ECOPARK_SPECIES = [
+      {
+        id: "SF-01",
+        num: 1,
+        commonName: "Almaciga",
+        scientificName: "Agathis dammara",
+        family: "Araucariaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Vulnerable",
+        dao: "Vulnerable",
+        height: "Up to 50-60 meters tall",
+        habitat: "Found in Montane forests of Luzon, Palawan, Visayas, and Mindanao, typically above 200 meters.",
+        description: "It is a large tree with a pyramidal crown and whorled branches, growing to a height of 50 to 60 meters, the trunk up to 3 meters in diameter with a smooth and graying bark exuding resin. Leaves are simple, opposite or nearly so, entire and leathery, oblong-lanceolate to linear-lanceolate, obtuse, 3 to 9.5 centimeters long and 1 to 2.5 centimeters wide. Male cones are cylindrical-oblong, 1.5 to 5 centimeters long. Female cones are 2.5 to 5 centimeters long, globose or ovoid, up to 5 centimeters in diameter; scales are broadly cuneate, 1 to 1.5 centimeters across. Seeds are about 1 centimeter long, with a falcate decurved obtuse wing.",
+        fact: "It is considered the supreme ruler of the forest, the king among trees, believed to absorb the essence of nature, imbued with its own unique spirituality and aura. As such, it was chosen by Indian kings as the exclusive timber for royalty."
+      },
+      {
+        id: "SF-02",
+        num: 2,
+        commonName: "Anang",
+        scientificName: "Diospyros pyrrhocarpa",
+        family: "Ebenaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Vulnerable",
+        height: "Up to 23-30 meters tall",
+        habitat: "Found in Lowland mixed dipterocarp forest.",
+        description: "It is a medium sized tree up to 23 m tall. Its alternate, stalked leaves are oblong-elliptic to oblong-obovate, up to 30 cm long and 9 cm wide. The midrib is prominent below, covered with rusty hairs in young leaves. Secondary veins are also sunken below, arching towards the leaf margin.",
+        fact: "It is a favorite among fruit tree collectors and enthusiasts because of its brown, hairy fruits, which are edible and sweet. Its fruit is said to be even more delicious and flavorful than mabolo. Its wood, known as 'black ebony,' is also valued for its durability and is traditionally used in making bowling balls and golf clubs."
+      },
+      {
+        id: "SF-03",
+        num: 3,
+        commonName: "Antipolo",
+        scientificName: "Artocarpus blancoi",
+        family: "Moraceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 15-30 meters tall",
+        habitat: "Found in Lowland forest and thickets.",
+        description: "It is a medium-sized, evergreen, dioecious tree that exudes white latex when wounded, with very large leaves (20-60 cm long).",
+        fact: "In Rizal, it is believed to have derived its name from the Antipolo tree, which was once abundant in the area. This is a historical account mentioned in secondary sources, such as StuartXchange. Additionally, studies have shown that extracts from its bark possess strong antimicrobial properties, suggesting its potential use in traditional medicine and other applications."
+      },
+      {
+        id: "SF-04",
+        num: 4,
+        commonName: "Bagtikan",
+        scientificName: "Parashorea malaanonan",
+        family: "Dipterocarpaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 60 meters tall",
+        habitat: "Found in lowland mixed Dipterocarp forest.",
+        description: "It is a dipterocarp species and a large emergent tree native to the Philippines and northeast Sabah. Its name is derived from Tagalog (mala = false and anonang = custard apple) and is a putative vernacular name for this species.",
+        fact: "It was once an important commercial timber in the Philippines, particularly for plywood manufacturing. In the past, it was commonly used in old Philippine houses because of the availability of plywood made from its wood. However, its supply has declined due to excessive logging. Despite this, it has the advantage of growing faster than many other members of the Dipterocarp family and can tolerate the country's hot and dry summer conditions."
+      },
+      {
+        id: "SF-05",
+        num: 5,
+        commonName: "Balobo",
+        scientificName: "Diplodiscus paniculatus",
+        family: "Malvaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 20-80 meters tall",
+        habitat: "Commonly found in primary forests at low and medium elevations.",
+        description: "It is an endemic forest tree species in the Philippines. It is one of the lesser-used timber species but with various potential uses. Habitat loss through logging and shifting cultivation has caused considerable decline of the species population.",
+        fact: "The seeds of this tree are edible when boiled, making them a potential food source (PROSEA, 2017). Its bark can also be used to produce ropes, demonstrating its practical value for traditional uses and everyday applications (Fernando et al., 2004)."
+      },
+      {
+        id: "SF-06",
+        num: 6,
+        commonName: "Banuyo",
+        scientificName: "Wallaceodendron celebicum",
+        family: "Fabaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Near Threatened",
+        dao: "Other Threatened Species",
+        height: "Up to 45 meters tall",
+        habitat: "Commonly found in Subtropical/Tropical Moist Lowland.",
+        description: "It is a species of flowering plant in the legume family. It is a tree native to the Philippines and Sulawesi. It is the sole species in genus Wallaceodendron. The genus belongs to the mimosoid clade of the subfamily Caesalpinioideae.",
+        fact: "It is commonly known as the 'honey tree' because of its association with honey production. It is also tolerant of salty conditions, making it suitable for planting in coastal and riverbank areas where it can help control soil erosion and stabilize the soil."
+      },
+      {
+        id: "SF-07",
+        num: 7,
+        commonName: "Batete",
+        scientificName: "Prioria alternifolia",
+        family: "Fabaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 15-32 meters tall",
+        habitat: "Commonly found in Subtropical/Tropical Moist Lowland.",
+        description: "It is a Philippine legume tree. Under the older name (Kingiodendron alternifolium), it is described as having an aromatic sap used in making incense and a reddish-brown oily wood used in cabinet work and furniture.",
+        fact: "This species belongs to the family Fabaceae (legume family). Like many leguminous trees, it produces seed pods that contain seeds, which contribute to the natural regeneration and propagation of the species. Its classification as Least Concern (LC) on the IUCN Red List indicates that it is not currently considered at high risk of extinction globally."
+      },
+      {
+        id: "SF-08",
+        num: 8,
+        commonName: "Bitaog",
+        scientificName: "Calophyllum inophyllum",
+        family: "Calophyllaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 25 meters tall",
+        habitat: "Commonly found in forests, inland wetlands, and coastal areas, particularly near the shoreline and tidal zones.",
+        description: "It is a slow-growing, medium-sized evergreen tree with a spreading crown; it usually grows up to 25 metres tall, occasionally to 35 metres. The bole is usually short and twisted or leaning and can be up to 150 cm in diameter. All parts of the plant contain a sticky yellowish latex.",
+        fact: "The kernel of this species' seeds contains approximately 70-75% oil, commonly known as Bitaog oil or Tamanu oil. This oil is highly valued and is traditionally referred to as the 'sacred oil' of ancient Tahitians because of its historical use in traditional healing and skin care."
+      },
+      {
+        id: "SF-09",
+        num: 9,
+        commonName: "Cacao",
+        scientificName: "Theobroma cacao",
+        family: "Malvaceae",
+        uses: "Food",
+        status: "Non-native",
+        iucn: "Data Deficient",
+        dao: "Other Wildlife Species",
+        height: "Up to 8-20 meters tall",
+        habitat: "Found in the understory of evergreen rainforests in humid tropical areas, particularly in well-drained locations that are not regularly flooded.",
+        description: "This species is a small, evergreen tree with a globose crown widely cultivated in lowland tropical areas around the world for its seed. It was grown by the Aztecs and Mayans, who considered it a divine plant and even used the seeds as a form of currency. As well as food, the trees also provided them with medicine, fibre, and materials for construction.",
+        fact: "This species is the source of cocoa and chocolate: its dried, fermented, and roasted seeds are used to make cocoa powder, cocoa butter, chocolate drinks, cakes, ice cream, and confectionery. Its small flowers and large fruits grow directly on the trunk and older branches, a condition called cauliflory. Each fruit contains about 20-40 seeds surrounded by sweet, edible pulp, and the seeds contain up to 50% fat."
+      },
+      {
+        id: "SF-10",
+        num: 10,
+        commonName: "Caimito",
+        scientificName: "Chrysophyllum cainito",
+        family: "Sapotaceae",
+        uses: "Food",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 4-20 meters tall",
+        habitat: "Found in Humid woodlands at low to medium elevations.",
+        description: "This species is an evergreen shrub or tree with a low, spreading crown. It produces a very popular fruit as well as having a wide range of local medicinal uses and good quality wood. It is particularly valued as an ornamental for its foliage, which is bright blue-green above and coppery beneath, creating an attractive contrast when stirred by the wind.",
+        fact: "This species is called 'Star Apple' because its seeds form a star-shaped pattern when the fruit is cut horizontally. Its leaves also have a unique appearance, with shiny blue-green surfaces on top and coppery-brown undersides. Interestingly, ripe fruits do not naturally fall from the tree, so they are usually harvested by hand."
+      },
+      {
+        id: "SF-11",
+        num: 11,
+        commonName: "Coconut",
+        scientificName: "Cocos nucifera",
+        family: "Arecaceae",
+        uses: "Multi-use",
+        status: "Native",
+        iucn: "Not Evaluated",
+        dao: "Other Wildlife Species",
+        height: "Up to 2-30 meters tall",
+        habitat: "Commonly found along tropical coastlines and inland alluvial plains with high water tables, in areas that are not waterlogged.",
+        description: "It is a variable, single-stemmed, evergreen palm tree. It is one of the most useful plants for humans, providing a wide range of foods and other commodities. It is widely cultivated and harvested from the wild in coastal tropical areas for its seed and seed husks, leaves, and timber.",
+        fact: "This species is one of the most useful plants for humans, providing food, drink, oil, fiber, timber, thatch, and many other products. Tall varieties usually cross-pollinate and may live 80-100 years, while dwarf varieties commonly self-pollinate and begin fruiting as early as their third year. A rare 'coconut pearl,' a hard calcium-carbonate concretion inside the nut cavity, is sometimes found and has been used in jewelry."
+      },
+      {
+        id: "SF-12",
+        num: 12,
+        commonName: "Dao",
+        scientificName: "Dracontomelon dao",
+        family: "Anacardiaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Threatened Species",
+        height: "Up to 55 meters tall",
+        habitat: "Found in primary and secondary forests, growing on various soil types, from well-drained to poorly drained areas, including alluvial flats and swampy locations, from sea level up to 500 meters in elevation.",
+        description: "It is an evergreen (or briefly deciduous when growing in areas with a dry season) tree. The straight, cylindrical bole of larger specimens usually has large buttresses up to 5 metres high, can be branchless for up to 20 metres, and reaches 100-120 cm in diameter.",
+        fact: "This species produces small, sour-sweet fruits that are eaten raw or cooked, often with soy sauce and rice or used to flavor curries; its flowers, leaves, and seeds are also edible. Large trees develop dramatic buttresses up to 5 m high and flower most heavily when nearly leafless and just before new bronze-colored leaves emerge."
+      },
+      {
+        id: "SF-13",
+        num: 13,
+        commonName: "Dungon",
+        scientificName: "Heritiera sylvatica",
+        family: "Malvaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 45 meters tall",
+        habitat: "Grows in dry primary forests at low and medium altitudes in the Philippines.",
+        description: "This species is a large tree with a columnar bole, buttressed base, simple leaves that are silvery-scaly beneath, and winged, scaly fruits. Its panicles are relatively loose and can reach up to 13 cm long.",
+        fact: "It is a valuable timber tree in the Philippines, known for its strong and durable wood. It has prominent buttress roots and distinctive leaves with silvery, scaly undersides, making it easier to identify. Its winged fruits also help the seeds spread to new areas."
+      },
+      {
+        id: "SF-14",
+        num: 14,
+        commonName: "Eugenia",
+        scientificName: "Syzygium myrtifolium",
+        family: "Myrtaceae",
+        uses: "Ornamental",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 8 meters tall",
+        habitat: "Commonly found in lowland forests near coastal areas, particularly behind mangroves, and in ridge forests at elevations of up to 900 meters.",
+        description: "An evergreen shrub or small tree harvested from the wild for local medicinal use and often cultivated as an ornamental hedge plant across Southeast Asia.",
+        fact: "This species is widely cultivated in Southeast Asia as an ornamental hedge plant because it grows quickly, tolerates trimming, and has a dense growth habit suitable for topiary. Its new leaves are reddish-brown, giving the plant its attractive 'redbud' appearance, and leaf extracts have shown antimutagenic activity in laboratory research."
+      },
+      {
+        id: "SF-15",
+        num: 15,
+        commonName: "Gisok-gisok",
+        scientificName: "Hopea philippinensis",
+        family: "Dipterocarpaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Endangered",
+        dao: "Critically Endangered",
+        height: "Up to 30 meters tall",
+        habitat: "Found in evergreen forests on hills throughout Southeast Asia, including the Philippines, usually at elevations of up to 500 meters.",
+        description: "It is a small tree with a trunk supported by buttress roots. Despite its small size, it is harvested for its valuable wood, locally used as merawan timber, and is threatened by habitat destruction.",
+        fact: "It is a small Philippine dipterocarp harvested locally for 'merawan' timber used in light construction, door and window frames, flooring, carpentry, joinery, turnery, and veneer. This tree is insect-pollinated and grows in evergreen, non-seasonal hill forest."
+      },
+      {
+        id: "SF-16",
+        num: 16,
+        commonName: "Gubas",
+        scientificName: "Endospermum peltatum",
+        family: "Euphorbiaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 35 meters tall",
+        habitat: "Fairly common in humid forests, particularly along rivers, hillsides, streams, roads, ridges, and steep valleys, in both primary and secondary forests up to 640 meters.",
+        description: "This is a medium-sized to large tree that can grow with or without prominent buttress roots. Its seeds are edible and gathered for local consumption, and its light timber is locally known as 'sesendok.'",
+        fact: "It is an important source of sesendok timber, a very light, soft wood used for clogs, trays, furniture parts, plywood, matchboxes, toys, and disposable chopsticks. This species is dioecious, regenerates abundantly after logging for reforestation projects, and spiral shavings of its wood are used as core material for a compression-resistant panel called placarol."
+      },
+      {
+        id: "SF-17",
+        num: 17,
+        commonName: "Hagakhak",
+        scientificName: "Dipterocarpus validus",
+        family: "Dipterocarpaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 50 meters tall",
+        habitat: "Found in primary and secondary lowland forests, particularly in flat areas, freshwater swamps, and along riverbanks.",
+        description: "It is a large tropical tree belonging to the Dipterocarpaceae family. It has a tall, straight trunk that often develops buttress roots at the base, is commercially valued for keruing timber, and produces an oleo-resin from wounds in its trunk.",
+        fact: "The oleo-resin of this species is traditionally harvested by cutting a hole near the base of the trunk; burning brushwood near the tree helps keep the resin flowing. Its fruits are adapted for wind dispersal with enlarged wing-like calyx lobes that help them travel away from the parent tree."
+      },
+      {
+        id: "SF-18",
+        num: 18,
+        commonName: "Kalantas",
+        scientificName: "Toona calantas",
+        family: "Meliaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Data Deficient",
+        dao: "Vulnerable",
+        height: "Up to 25 meters tall",
+        habitat: "Found in primary rainforests and seasonally dry forests at low to medium elevations.",
+        description: "It is commonly called the Philippine cedar, a deciduous tree in the mahogany family, Meliaceae. It has a straight, cylindrical bole up to 150 cm in diameter, low buttresses at the base, and reddish, fragrant timber that is relatively easy to work.",
+        fact: "The wood of this species has a lasting odor similar to Spanish cedar and is used for cigar boxes, furniture, plywood, carving, interior work, and boat building. Because it is native to the Philippines, it is often considered a more appropriate native alternative to introduced mahogany in planting programs."
+      },
+      {
+        id: "SF-19",
+        num: 19,
+        commonName: "Kalumpit",
+        scientificName: "Terminalia microcarpa",
+        family: "Combretaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 10-40 meters tall",
+        habitat: "Found in Primary Forests at low elevations.",
+        description: "It is a semideciduous tree in the Combretaceae family. It develops a straight, cylindrical trunk with buttresses at the base, a broad semi-open crown, obovate to elliptic leaves, and small, fleshy, plum-like fruits.",
+        fact: "The fruit of this species can be eaten raw or cooked and may be processed into jam; its bark is exceptionally rich in tannins, containing about 42% tannin. Its small fruits are an important food resource for fruit-eating birds and other wildlife in forest habitats."
+      },
+      {
+        id: "SF-20",
+        num: 20,
+        commonName: "Kamagong",
+        scientificName: "Diospyros blancoi",
+        family: "Ebenaceae",
+        uses: "Wood wares",
+        status: "Native",
+        iucn: "Near Threatened",
+        dao: "Other Wildlife Species",
+        height: "Up to 18-33 meters tall",
+        habitat: "Found in Secondary Forest at low and medium elevations.",
+        description: "It is a slow-growing evergreen tree in the ebony family, Ebenaceae, with a stout, black, furrowed trunk, glossy green leaves above, pinkish-red young leaves, and velvety, reddish-brown berries about 5-12 cm across.",
+        fact: "The fruit of this species has white to cream-colored flesh that is mealy, aromatic, and sweet, though its furry skin is usually removed before eating because it can irritate the mouth. This tree is also a source of dense, dark ebony-like timber used for carvings, furniture, tool handles, musical instruments, and handicrafts."
+      },
+      {
+        id: "SF-21",
+        num: 21,
+        commonName: "Katmon",
+        scientificName: "Dillenia philippinensis",
+        family: "Dilleniaceae",
+        uses: "Food ingredient",
+        status: "Native",
+        iucn: "Near Threatened",
+        dao: "Other Wildlife Species",
+        height: "Up to 17 meters tall",
+        habitat: "Found in primary forests and more open secondary forests.",
+        description: "It is a small evergreen tree or large shrub in the Dilleniaceae family, endemic to the Philippines. It typically branches low on the trunk and has large, leathery, toothed leaves, smooth bark, and conspicuous white flowers.",
+        fact: "The fleshy sepals surrounding the fruit of this species are edible raw or cooked and have a pleasantly acidic, apple-like flavor; they are also used to prepare cough syrup. The fruit pulp can be used as a shampoo, and the bark yields a red dye."
+      },
+      {
+        id: "SF-22",
+        num: 22,
+        commonName: "Lamog",
+        scientificName: "Planchonia spectabilis",
+        family: "Lecythidaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Near Threatened",
+        dao: "Other Wildlife Species",
+        height: "Up to 20 meters tall",
+        habitat: "Commonly found in humid areas near rivers, streams, and swamps.",
+        description: "It is a large tree that can grow up to 20 meters tall and reach 60 centimeters in diameter. It has dark brown, slightly flaky bark and distinctive leaves that turn red as they mature, usually flowering between February and April.",
+        fact: "While most tropical trees keep green leaves until they drop, its leaves turn a brilliant crimson red as they mature, creating a striking contrast against the forest canopy. It also produces showy flowers with large clusters of pink and white stamens that give them a fluffy, brush-like appearance."
+      },
+      {
+        id: "SF-23",
+        num: 23,
+        commonName: "Large leaf mahogany",
+        scientificName: "Swietenia macrophylla",
+        family: "Meliaceae",
+        uses: "Timber, furniture",
+        status: "Non-native",
+        iucn: "Endangered",
+        dao: "Other Wildlife Species",
+        height: "Up to 30-40 meters tall",
+        habitat: "Found in mixed hardwood forests and along riverbanks, particularly in areas with deep, fertile alluvial soils.",
+        description: "Also known as Honduras mahogany or American mahogany, it is a very large tree belonging to the Meliaceae family with a straight cylindrical trunk, buttress roots, large pinnate leaves, and woody fruits containing winged seeds.",
+        fact: "Considered one of the world's finest cabinet timbers, its winged seeds can rotate as they fall and be carried by wind up to 500 m from the parent tree. Outside its native range, this species can also behave as a weed, colonizing disturbed habitats and competing with native vegetation."
+      },
+      {
+        id: "SF-24",
+        num: 24,
+        commonName: "Mangga",
+        scientificName: "Mangifera indica",
+        family: "Anacardiaceae",
+        uses: "Food",
+        status: "Non-native",
+        iucn: "Data Deficient",
+        dao: "Other Wildlife Species",
+        height: "Up to 10-45 meters tall",
+        habitat: "Found in tropical and subtropical regions, from sea level to 1,200 meters in elevation, growing in wet valleys, riverbanks, coastal forests, grasslands, roadsides, pastures, and secondary forests.",
+        description: "Commonly known as mango, it is a large, spreading evergreen tree with a dense, dark-green crown, greyish-brown bark with deep vertical cracks, simple leathery leaves, and fleshy fruits ranging from yellow, orange, red, to green when mature.",
+        fact: "It is one of the most widely cultivated tropical fruit trees, with more than 1,000 recognized cultivars. Although evergreen, it renews its leaves irregularly throughout the year, and its long taproot and dense surface roots help it tolerate dry periods, though good fruiting requires a dry season lasting more than three months."
+      },
+      {
+        id: "SF-25",
+        num: 25,
+        commonName: "Marang banguhan",
+        scientificName: "Artocarpus odoratissimus",
+        family: "Moraceae",
+        uses: "Food",
+        status: "Non-native",
+        iucn: "Near Threatened",
+        dao: "Other Wildlife Species",
+        height: "Up to 25 meters tall",
+        habitat: "Found in secondary and evergreen forests, particularly in areas with sandy-clay soils.",
+        description: "It is an evergreen fruit tree with a straight trunk and a spreading crown. It produces large, spiny fruits with sweet, aromatic flesh.",
+        fact: "Its fruit is highly valued in Southeast Asia for its intensely fragrant, sweet flesh, though its short shelf life makes it difficult to transport and store."
+      },
+      {
+        id: "SF-26",
+        num: 26,
+        commonName: "Molave",
+        scientificName: "Vitex parviflora",
+        family: "Lamiaceae",
+        uses: "Furniture",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Vulnerable",
+        height: "Up to 30 meters tall",
+        habitat: "Found in monsoon forests, which experience distinct wet and dry seasons.",
+        description: "It is a deciduous hardwood tree with a wide-spreading crown and exceptionally durable wood.",
+        fact: "It is a valuable Philippine timber tree known for its strong and durable wood, which is widely used in furniture and construction. Because of its high-quality timber, it has been heavily harvested, making its conservation important to prevent further depletion of natural populations."
+      },
+      {
+        id: "SF-27",
+        num: 27,
+        commonName: "Nangka",
+        scientificName: "Artocarpus heterophyllus",
+        family: "Moraceae",
+        uses: "Food, guitar making",
+        status: "Non-native",
+        iucn: "Not Evaluated",
+        dao: "Other Wildlife Species",
+        height: "Up to 25 meters tall",
+        habitat: "Found in tropical rainforests and evergreen forests.",
+        description: "It is a fast-growing evergreen tree with a spreading crown and large, spiny fruits.",
+        fact: "Its fruits grow directly from the trunk and older branches, and both the fleshy fruit and seeds are edible, while its wood is also prized for guitar making."
+      },
+      {
+        id: "SF-28",
+        num: 28,
+        commonName: "Bracteated noni",
+        scientificName: "Morinda citrifolia var. bracteata",
+        family: "Euphorbiaceae",
+        uses: "Medicine",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 2-6 meters tall, occasionally reaching 10 meters",
+        habitat: "Found in coastal vegetation, lowland woodlands, and secondary forests.",
+        description: "It is an evergreen shrub or small tree with large leaves, small flowers, and distinctive fleshy fruits.",
+        fact: "It has traditionally been used as a medicinal plant and as a source of natural dye from its root bark."
+      },
+      {
+        id: "SF-29",
+        num: 29,
+        commonName: "Palasan",
+        scientificName: "Calamus maximus",
+        family: "Arecaceae",
+        uses: "Handicraft",
+        status: "Native",
+        iucn: "Not Evaluated",
+        dao: "Other Threatened Species",
+        height: "Climbing stems can reach 50-100 meters long",
+        habitat: "Found in primary lowland forests.",
+        description: "It is a spiny, evergreen climbing palm with long, slender stems that climb among trees.",
+        fact: "It is one of the most sought-after rattan species in the Philippines because its canes are used for furniture, weaving, and basketry."
+      },
+      {
+        id: "SF-30",
+        num: 30,
+        commonName: "Paper mulberry",
+        scientificName: "Broussonetia papyrifera",
+        family: "Moraceae",
+        uses: "Paper making",
+        status: "Non-native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 9-20 meters tall",
+        habitat: "Found in secondary forests, open woodlands, forest edges, and disturbed areas.",
+        description: "It is a deciduous shrub or small tree with a broad crown and leaves that vary in shape. Its bark contains fibers used in traditional papermaking.",
+        fact: "Its bark has been used to make traditional paper and cloth. This tree can also spread aggressively and become invasive outside its native range."
+      },
+      {
+        id: "SF-31",
+        num: 31,
+        commonName: "Santol",
+        scientificName: "Sandoricum koetjape",
+        family: "Meliaceae",
+        uses: "Food",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 25-50 meters tall",
+        habitat: "Found in Lowland dipterocarp forest and tropical rainforest.",
+        description: "It is a tropical tree with a broad crown and three-part compound leaves. It produces round fruits with yellowish to reddish skin and a soft, juicy pulp that tastes sweet or sour.",
+        fact: "It is a tree that can start flowering about 5-7 years after germination. Its fruit is eaten fresh or used to make jams, jellies, and marmalade."
+      },
+      {
+        id: "SF-32",
+        num: 32,
+        commonName: "Smooth narra",
+        scientificName: "Pterocarpus indicus forma indicus",
+        family: "Fabaceae",
+        uses: "Furniture",
+        status: "Native",
+        iucn: "Endangered",
+        dao: "Vulnerable",
+        height: "Up to 33 meters tall",
+        habitat: "Found in Lowland dipterocarp forest and molave-type forest.",
+        description: "It is a large, native Philippine hardwood tree with compound leaves, fragrant yellow flowers, and flat, rounded fruits with smooth seed-bearing areas.",
+        fact: "It is distinguished by its smooth, hairless fruits, unlike Prickly Narra, which has bristle-like spines around its seed-bearing portion. This unique fruit characteristic makes it easier to distinguish the two forms."
+      },
+      {
+        id: "SF-33",
+        num: 33,
+        commonName: "Tangisang-bayawak",
+        scientificName: "Ficus variegata",
+        family: "Moraceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 30-40 meters tall",
+        habitat: "Found in Lowland and mixed dipterocarp forests.",
+        description: "It is a large tropical fig tree with smooth, grayish bark and a broad canopy. Its young leaves have toothed edges, while mature leaves have wavy margins. Its yellowish-green fruits grow directly on the trunk and branches (cauliflory).",
+        fact: "It is known for producing fruits directly along its trunk and larger branches, a unique characteristic called cauliflory, which provides an important food source for fruit-eating wildlife. It is also associated with a local legend that monitor lizards, or bayawak, often slip while climbing its smooth bark, which is believed to be the origin of its common name."
+      },
+      {
+        id: "SF-34",
+        num: 34,
+        commonName: "Tanguile",
+        scientificName: "Rubroshorea polysperma",
+        family: "Dipterocarpaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Vulnerable",
+        height: "Up to 50 meters tall",
+        habitat: "Found in Evergreen mixed dipterocarp forests.",
+        description: "It is a large, evergreen tropical hardwood tree native to the Philippines. It has a straight, cylindrical trunk with prominent buttresses, grayish bark with deep fissures, and simple, elliptical leaves.",
+        fact: "It is also known as Philippine Mahogany and is one of the country's important commercial timber species because of its reddish wood, which is widely used in furniture making, construction, and plywood production. It is a slow-growing dipterocarp species whose seedlings require shade during early growth stages, while mature trees need more sunlight."
+      },
+      {
+        id: "SF-35",
+        num: 35,
+        commonName: "Tibig",
+        scientificName: "Ficus nota",
+        family: "Moraceae",
+        uses: "Minor construction",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 4-8 meters tall",
+        habitat: "Found in Lowland dipterocarp forests.",
+        description: "It is a small to medium-sized evergreen tropical tree with spreading branches and large, oblong to oval-shaped leaves. Its fruits are rounded, fleshy, yellowish when mature, and grow in clusters directly along the trunk and larger branches.",
+        fact: "It is known for its edible, soft, and fleshy fruits, which can be eaten raw when ripe. Interestingly, its stem contains drinkable water that can serve as an alternative water source, and its fruits are eaten by birds, monkeys, and other wildlife that help disperse its seeds."
+      },
+      {
+        id: "SF-36",
+        num: 36,
+        commonName: "White lauan",
+        scientificName: "Pentacme contorta",
+        family: "Dipterocarpaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Vulnerable",
+        height: "Up to 50 meters tall",
+        habitat: "Found in Lowland dipterocarp forests.",
+        description: "It is a large, evergreen hardwood tree endemic to the Philippines. It has a tall, straight, cylindrical trunk with buttress roots, grayish fissured bark, and ovate to lance-shaped leaves.",
+        fact: "It is a native and endemic species to the Philippines, meaning it naturally occurs only in the country. Its seeds have wing-like structures that help them disperse through the wind, though excessive logging and forest conversion have contributed to the decline of its natural populations."
+      },
+      {
+        id: "SF-37",
+        num: 37,
+        commonName: "White nato",
+        scientificName: "Planchonella macrantha",
+        family: "Sapotaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Other Wildlife Species",
+        height: "Up to 40 meters tall",
+        habitat: "Found in Lowland tropical evergreen forests.",
+        description: "It is a large, evergreen tropical hardwood tree belonging to the Sapotaceae family. It has a straight trunk, a rounded crown, and elongated to lance-shaped leaves clustered near the tips of its branches, producing fleshy, rounded fruits that turn greenish when mature.",
+        fact: "It is valued for its durable, medium-heavy timber, which is traditionally used for cabinet making, carving, picture frames, and other wood products. Another interesting characteristic is its fleshy fruit, which has an edible pulp."
+      },
+      {
+        id: "SF-38",
+        num: 38,
+        commonName: "Yakal-kaliot",
+        scientificName: "Hopea malibato",
+        family: "Dipterocarpaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Vulnerable",
+        dao: "Critically Endangered",
+        height: "Up to 36 meters tall",
+        habitat: "Found in Primary evergreen dipterocarp forests.",
+        description: "It is a medium-sized to large evergreen hardwood tree native to the Philippines. It has a tall, straight trunk, smooth grayish to dark-brown bark, and lance-shaped leaves. Its wood is very dense, heavy, and durable.",
+        fact: "It is known for its exceptionally dense and heavy wood, valued for its strength and durability in heavy construction such as bridges, wharves, shipbuilding, and railway ties. It is also a Philippine endemic species, meaning it naturally occurs only in the Philippines."
+      },
+      {
+        id: "SF-39",
+        num: 39,
+        commonName: "Yakal-saplungan",
+        scientificName: "Hopea plagata",
+        family: "Dipterocarpaceae",
+        uses: "Timber",
+        status: "Native",
+        iucn: "Least Concern",
+        dao: "Vulnerable",
+        height: "Up to 55 meters tall",
+        habitat: "Found in Lowland dipterocarp forests.",
+        description: "It is a large, evergreen tropical hardwood tree native to the Philippines. It has a tall, straight trunk, a broad crown, and relatively hard and heavy wood. Like other dipterocarp species, it produces winged fruits that help its seeds disperse.",
+        fact: "It is known for its exceptionally tall growth and strong, heavy timber, making it an important hardwood species in the Philippines. Like other dipterocarps, it produces winged fruits that rotate as they fall, helping disperse its seeds away from the parent tree."
+      }
     ];
+
+    let TREES_DB = [...CSU_ECOPARK_SPECIES];
 
     /* ---------------------------------------------------------
        3. APP STATE & INITIAL HISTORY DATA
@@ -1369,7 +1832,7 @@
     ];
 
     /* ---------------------------------------------------------
-       6. WORKABLE REAL CAMERA & PHOTO QR SCANNER (Multi-Pass jsQR)
+       4. WORKABLE REAL CAMERA & PHOTO QR SCANNER (Multi-Pass jsQR)
        --------------------------------------------------------- */
     function playScanSuccessChime() {
       try {
@@ -1395,14 +1858,12 @@
       const clean = rawText.trim();
       const upper = clean.toUpperCase();
 
-      // Match SCANIFLORA:SF-XX:Name or SF-XX
       const idMatch = upper.match(/SF-\d{2,3}/);
       if (idMatch) {
         const foundById = TREES_DB.find(t => t.id.toUpperCase() === idMatch[0]);
         if (foundById) return foundById;
       }
 
-      // Match common name or scientific name substring
       const foundByName = TREES_DB.find(t =>
         clean.toLowerCase().includes(t.commonName.toLowerCase()) ||
         clean.toLowerCase().includes(t.scientificName.toLowerCase())
@@ -1427,13 +1888,11 @@
     function runJsQrWithContrastBoost(imageData) {
       if (typeof jsQR !== 'function') return null;
 
-      // 1. Direct scan with both normal and inverted luminance
       const direct = jsQR(imageData.data, imageData.width, imageData.height, {
         inversionAttempts: 'attemptBoth'
       });
       if (direct && direct.data) return direct.data;
 
-      // 2. Adaptive high-contrast binarization pass (sharpens dark-green/glare QR tags)
       const data = imageData.data;
       const len = data.length;
       let minLum = 255;
@@ -1441,7 +1900,6 @@
       const lum = new Uint8Array(len / 4);
 
       for (let i = 0, p = 0; i < len; i += 4, p++) {
-        // Weight green & red channels so forest green #0D4829 reads distinctly dark
         const l = (data[i] * 0.35 + data[i + 1] * 0.55 + data[i + 2] * 0.10) | 0;
         lum[p] = l;
         if (l < minLum) minLum = l;
@@ -1470,7 +1928,6 @@
     async function decodeQrFromSource(source, srcWidth, srcHeight, isLiveFrame = false) {
       if (!srcWidth || !srcHeight) return null;
 
-      // Try native hardware BarcodeDetector first if supported
       if ('BarcodeDetector' in window) {
         try {
           if (!window._sfBarcodeDetector) {
@@ -1499,11 +1956,9 @@
         return runJsQrWithContrastBoost(imgData);
       };
 
-      // Pass 1: Full frame scaled to 880px
       let found = scanRegion(0, 0, srcWidth, srcHeight, 880);
       if (found) return found;
 
-      // Pass 2: Center 68% reticle crop (catches QR plaques framed inside the viewfinder)
       const cropW = Math.round(srcWidth * 0.68);
       const cropH = Math.round(srcHeight * 0.68);
       const cropX = Math.round((srcWidth - cropW) / 2);
@@ -1511,7 +1966,6 @@
       found = scanRegion(cropX, cropY, cropW, cropH, 680);
       if (found) return found;
 
-      // Extra passes for static uploaded photos (smaller scale + tighter center crop)
       if (!isLiveFrame) {
         found = scanRegion(0, 0, srcWidth, srcHeight, 480);
         if (found) return found;
@@ -1644,6 +2098,9 @@
       }
     }
 
+    /* ---------------------------------------------------------
+       5. NAVIGATION & VIEWPORT CONTROLS
+       --------------------------------------------------------- */
     function toggleViewportFit() {
       const shell = document.getElementById('phone-app-shell');
       const btn = document.getElementById('viewport-fit-btn');
@@ -1682,21 +2139,17 @@
     function switchTab(tabName) {
       currentTab = tabName;
 
-      // Stop camera if navigating away from Scan tab
       if (tabName !== 'scan' && liveCameraActive) {
         stopLiveCameraScanner();
       }
 
-      // Hide all tab screens
       document.querySelectorAll('.tab-screen').forEach(el => el.classList.add('hidden'));
       const activeScreen = document.getElementById('tab-screen-' + tabName);
       if (activeScreen) activeScreen.classList.remove('hidden');
 
-      // Reset scroll position
       const viewport = document.getElementById('app-scroll-viewport');
       if (viewport) viewport.scrollTop = 0;
 
-      // Update Top Header Screen Badge
       const badgeLabels = {
         home: 'Home',
         trees: 'History',
@@ -1707,7 +2160,6 @@
       const headerBadge = document.getElementById('header-screen-badge');
       if (headerBadge) headerBadge.textContent = badgeLabels[tabName] || 'Home';
 
-      // Update Bottom Nav Active Colors
       document.querySelectorAll('.bnav-btn').forEach(btn => {
         btn.classList.remove('text-sf-dark', 'font-extrabold');
         btn.classList.add('text-neutral-400', 'font-semibold');
@@ -1744,21 +2196,60 @@
     }
 
     /* ---------------------------------------------------------
-       5. HOME RECENT SCANS & HISTORY TIMELINE RENDERING
+       6. HOME RECENT SCANS, OVERVIEW COUNTS & HISTORY RENDERING
        --------------------------------------------------------- */
     function updateAllCounters() {
       const uniqueFamilies = new Set(TREES_DB.map(t => t.family));
       const scannedCount = activityHistory.filter(h => h.action === 'Scanned').length;
 
-      const elSpecies = document.getElementById('home-stat-species');
-      const elFamilies = document.getElementById('home-stat-families');
-      const elScanned = document.getElementById('home-stat-scanned');
-      const elTotal = document.getElementById('overview-total-species');
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
 
-      if (elSpecies) elSpecies.textContent = TREES_DB.length;
-      if (elFamilies) elFamilies.textContent = uniqueFamilies.size;
-      if (elScanned) elScanned.textContent = scannedCount;
-      if (elTotal) elTotal.textContent = TREES_DB.length;
+      setTxt('home-stat-species', TREES_DB.length);
+      setTxt('home-stat-families', uniqueFamilies.size);
+      setTxt('home-stat-scanned', scannedCount);
+      setTxt('overview-total-species', TREES_DB.length);
+
+      const plaqueLabel = document.getElementById('plaque-select-label');
+      if (plaqueLabel) {
+        plaqueLabel.textContent = `Choose Species for Weatherproof QR Plaque (${TREES_DB.length} Species)`;
+      }
+
+      // Compute IUCN Red List & DAO 2026-20 counts directly from TREES_DB
+      const iucnCounts = { cr: 0, en: 0, vu: 0, nt: 0, lc: 0, dd: 0 };
+      const daoCounts = { cr: 0, en: 0, vu: 0, ots: 0, ows: 0 };
+
+      TREES_DB.forEach(t => {
+        const iucn = (t.iucn || '').toLowerCase();
+        if (iucn === 'critically endangered') iucnCounts.cr++;
+        else if (iucn === 'endangered') iucnCounts.en++;
+        else if (iucn === 'vulnerable') iucnCounts.vu++;
+        else if (iucn === 'near threatened') iucnCounts.nt++;
+        else if (iucn === 'least concern') iucnCounts.lc++;
+        else iucnCounts.dd++;
+
+        const dao = (t.dao || '').toLowerCase();
+        if (dao === 'critically endangered') daoCounts.cr++;
+        else if (dao === 'endangered') daoCounts.en++;
+        else if (dao === 'vulnerable') daoCounts.vu++;
+        else if (dao === 'other threatened species') daoCounts.ots++;
+        else daoCounts.ows++;
+      });
+
+      setTxt('iucn-count-cr', iucnCounts.cr);
+      setTxt('iucn-count-en', iucnCounts.en);
+      setTxt('iucn-count-vu', iucnCounts.vu);
+      setTxt('iucn-count-nt', iucnCounts.nt);
+      setTxt('iucn-count-lc', iucnCounts.lc);
+      setTxt('iucn-count-dd', iucnCounts.dd);
+
+      setTxt('dao-count-cr', daoCounts.cr);
+      setTxt('dao-count-en', daoCounts.en);
+      setTxt('dao-count-vu', daoCounts.vu);
+      setTxt('dao-count-ots', daoCounts.ots);
+      setTxt('dao-count-ows', daoCounts.ows);
     }
 
     function logTreeActivity(treeId, action) {
@@ -1792,7 +2283,7 @@
       container.innerHTML = recentItems.map(item => {
         const tree = TREES_DB.find(t => t.id === item.treeId) || TREES_DB[0];
         return `
-          <div onclick="openTreeStorySheet('${tree.id}')" class="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-xs hover:border-sf-mid transition flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]">
+          <div onclick="openTreeStorySheet('${escapeHtml(tree.id)}')" class="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-xs hover:border-sf-mid transition flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-sf-tint text-sf-dark flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1801,9 +2292,9 @@
                 </svg>
               </div>
               <div class="min-w-0">
-                <h4 class="text-xs font-extrabold text-sf-black truncate">${tree.commonName}</h4>
-                <p class="text-[11px] italic text-neutral-500 truncate">${tree.scientificName}</p>
-                <p class="text-[10px] text-sf-mid font-semibold mt-0.5">${item.action} &bull; ${item.time}</p>
+                <h4 class="text-xs font-extrabold text-sf-black truncate">${escapeHtml(tree.commonName)}</h4>
+                <p class="text-[11px] italic text-neutral-500 truncate">${escapeHtml(tree.scientificName)}</p>
+                <p class="text-[10px] text-sf-mid font-semibold mt-0.5">${escapeHtml(item.action)} &bull; ${escapeHtml(item.time)}</p>
               </div>
             </div>
             <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1876,15 +2367,15 @@
             : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke-linecap="round"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>`;
 
           return `
-            <div onclick="openTreeStorySheet('${tree.id}')" class="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-xs hover:border-sf-mid transition flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]">
+            <div onclick="openTreeStorySheet('${escapeHtml(tree.id)}')" class="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-xs hover:border-sf-mid transition flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-[#EAEEEA] text-sf-dark flex items-center justify-center shrink-0">
                   ${iconSvg}
                 </div>
                 <div class="min-w-0">
-                  <h4 class="text-xs font-extrabold text-sf-black truncate">${tree.commonName}</h4>
-                  <p class="text-[11px] italic text-neutral-500 truncate">${tree.scientificName}</p>
-                  <p class="text-[10px] text-neutral-400 font-semibold mt-0.5">${item.action} &bull; ${item.time}</p>
+                  <h4 class="text-xs font-extrabold text-sf-black truncate">${escapeHtml(tree.commonName)}</h4>
+                  <p class="text-[11px] italic text-neutral-500 truncate">${escapeHtml(tree.scientificName)}</p>
+                  <p class="text-[10px] text-neutral-400 font-semibold mt-0.5">${escapeHtml(item.action)} &bull; ${escapeHtml(item.time)}</p>
                 </div>
               </div>
               <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1918,7 +2409,7 @@
       const select = document.getElementById('plaque-tree-select');
       if (!select) return;
       select.innerHTML = TREES_DB.map(t =>
-        `<option value="${t.id}" ${t.id === currentPlaqueTreeId ? 'selected' : ''}>${t.id} — ${t.commonName} (${t.scientificName})</option>`
+        `<option value="${escapeHtml(t.id)}" ${t.id === currentPlaqueTreeId ? 'selected' : ''}>${escapeHtml(t.id)} — ${escapeHtml(t.commonName)} (${escapeHtml(t.scientificName)})</option>`
       ).join('');
     }
 
@@ -2049,6 +2540,9 @@
     }
 
     function closeTreeProfileSheet() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
       const backdrop = document.getElementById('tree-profile-backdrop');
       const sheet = document.getElementById('tree-profile-sheet');
       backdrop.classList.add('opacity-0');
@@ -2092,7 +2586,306 @@
     }
 
     /* ---------------------------------------------------------
-       9. EXPLORE FEATURES, OFFLINE LIBRARY & QUICK SEARCH MODALS
+       9. CSU ECOPARK MULTI-CATEGORY QUIZ ENGINE
+       --------------------------------------------------------- */
+    const quizState = {
+      score: 0,
+      answered: 0,
+      streak: 0,
+      category: "all",
+      usedKeys: new Set(),
+      currentQuestion: null,
+      selectedIndex: null
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function maskSpeciesNamesInClue(text, tree) {
+      if (!text) return "";
+      let masked = text;
+      const targets = [tree.commonName, tree.scientificName].filter(Boolean);
+      targets.forEach(name => {
+        const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`\\b${escaped}\\b`, "gi");
+        masked = masked.replace(regex, "this species");
+      });
+      return masked;
+    }
+
+    function buildEcoparkQuizQuestion(forcedCategory = "all") {
+      const categories = ["fact", "description", "habitat", "conservation", "taxonomy"];
+      const activeCategory = forcedCategory === "all"
+        ? categories[Math.floor(Math.random() * categories.length)]
+        : forcedCategory;
+
+      let pool = TREES_DB.filter(t => !quizState.usedKeys.has(`${t.id}-${activeCategory}`));
+      if (pool.length === 0) {
+        quizState.usedKeys.clear();
+        pool = [...TREES_DB];
+      }
+
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      quizState.usedKeys.add(`${target.id}-${activeCategory}`);
+
+      const distractors = shuffleArray(TREES_DB.filter(t => t.id !== target.id));
+
+      if (activeCategory === "fact") {
+        const choices = shuffleArray([target, distractors[0], distractors[1]]);
+        return {
+          tree: target,
+          categoryLabel: "INTERESTING FACT & STORY",
+          clueText: maskSpeciesNamesInClue(target.fact, target),
+          questionText: "Which CSU Ecopark tree matches this story?",
+          options: choices.map(c => ({
+            title: c.commonName,
+            subtitle: `${c.scientificName} (${c.id})`,
+            isCorrect: c.id === target.id
+          })),
+          explanation: `${target.commonName} (${target.scientificName}) belongs to family ${target.family} and is classified as ${target.status}.`
+        };
+      }
+
+      if (activeCategory === "description") {
+        const choices = shuffleArray([target, distractors[0], distractors[1]]);
+        return {
+          tree: target,
+          categoryLabel: `BOTANICAL TRAITS • ${target.height.toUpperCase()}`,
+          clueText: maskSpeciesNamesInClue(target.description, target),
+          questionText: "Identify the species from its physical description:",
+          options: choices.map(c => ({
+            title: c.commonName,
+            subtitle: `${c.scientificName} • ${c.height}`,
+            isCorrect: c.id === target.id
+          })),
+          explanation: `${target.commonName} (${target.scientificName}) grows ${target.height.toLowerCase()} in the ${target.family} family.`
+        };
+      }
+
+      if (activeCategory === "habitat") {
+        const choices = shuffleArray([target, distractors[0], distractors[1]]);
+        return {
+          tree: target,
+          categoryLabel: `HABITAT & ORIGIN • ${target.status.toUpperCase()}`,
+          clueText: maskSpeciesNamesInClue(target.habitat, target),
+          questionText: "Which CSU Ecopark species thrives in this habitat?",
+          options: choices.map(c => ({
+            title: c.commonName,
+            subtitle: `${c.scientificName} • ${c.status}`,
+            isCorrect: c.id === target.id
+          })),
+          explanation: `${target.commonName} is ${target.status.toLowerCase()} and occurs in: ${target.habitat}`
+        };
+      }
+
+      if (activeCategory === "conservation") {
+        const correctCombo = `IUCN: ${target.iucn} | DAO 2026-20: ${target.dao}`;
+        const uniqueCombos = new Set([correctCombo]);
+        const optionObjs = [{
+          title: `IUCN: ${target.iucn}`,
+          subtitle: `DAO 2026-20: ${target.dao}`,
+          isCorrect: true
+        }];
+
+        for (const d of distractors) {
+          const combo = `IUCN: ${d.iucn} | DAO 2026-20: ${d.dao}`;
+          if (!uniqueCombos.has(combo)) {
+            uniqueCombos.add(combo);
+            optionObjs.push({
+              title: `IUCN: ${d.iucn}`,
+              subtitle: `DAO 2026-20: ${d.dao}`,
+              isCorrect: false
+            });
+          }
+          if (optionObjs.length === 3) break;
+        }
+
+        return {
+          tree: target,
+          categoryLabel: `CONSERVATION STATUS • ${target.id}`,
+          clueText: `${target.commonName} (${target.scientificName}) — ${target.status} species in the ${target.family} family.`,
+          questionText: "What are its IUCN Red List and DAO 2026-20 classifications?",
+          options: shuffleArray(optionObjs),
+          explanation: `In the CSU Ecopark record, ${target.commonName} is listed as ${target.iucn} (IUCN) and ${target.dao} (DAO 2026-20).`
+        };
+      }
+
+      // Taxonomy & Uses
+      const correctTax = `${target.family} | Use: ${target.uses}`;
+      const seenTax = new Set([correctTax]);
+      const taxOptions = [{
+        title: `Family: ${target.family}`,
+        subtitle: `Primary Use/s: ${target.uses}`,
+        isCorrect: true
+      }];
+
+      for (const d of distractors) {
+        const key = `${d.family} | Use: ${d.uses}`;
+        if (!seenTax.has(key)) {
+          seenTax.add(key);
+          taxOptions.push({
+            title: `Family: ${d.family}`,
+            subtitle: `Primary Use/s: ${d.uses}`,
+            isCorrect: false
+          });
+        }
+        if (taxOptions.length === 3) break;
+      }
+
+      return {
+        tree: target,
+        categoryLabel: `TAXONOMY & USES • ${target.id}`,
+        clueText: `${target.commonName} (${target.scientificName}) — ${target.habitat}`,
+        questionText: "Which botanical family and primary use belong to this tree?",
+        options: shuffleArray(taxOptions),
+        explanation: `${target.commonName} (${target.scientificName}) is a member of ${target.family} used for ${target.uses.toLowerCase()}.`
+      };
+    }
+
+    function setQuizCategory(cat) {
+      quizState.category = cat;
+      quizState.selectedIndex = null;
+      quizState.currentQuestion = buildEcoparkQuizQuestion(cat);
+      renderEcoparkQuizModal();
+    }
+
+    function nextEcoparkQuizQuestion() {
+      quizState.selectedIndex = null;
+      quizState.currentQuestion = buildEcoparkQuizQuestion(quizState.category);
+      renderEcoparkQuizModal();
+    }
+
+    function resetQuizSession() {
+      quizState.score = 0;
+      quizState.answered = 0;
+      quizState.streak = 0;
+      quizState.usedKeys.clear();
+      quizState.selectedIndex = null;
+      quizState.currentQuestion = buildEcoparkQuizQuestion(quizState.category);
+      renderEcoparkQuizModal();
+      showToast("Quiz score reset");
+    }
+
+    function selectQuizOption(index) {
+      if (quizState.selectedIndex !== null || !quizState.currentQuestion) return;
+      quizState.selectedIndex = index;
+      quizState.answered += 1;
+
+      const chosen = quizState.currentQuestion.options[index];
+      if (chosen && chosen.isCorrect) {
+        quizState.score += 1;
+        quizState.streak += 1;
+        playScanSuccessChime();
+        showToast(`Correct! (${quizState.score}/${quizState.answered})`);
+      } else {
+        quizState.streak = 0;
+        showToast("Incorrect — review the species note below");
+      }
+
+      renderEcoparkQuizModal();
+    }
+
+    function renderEcoparkQuizModal() {
+      if (!quizState.currentQuestion) {
+        quizState.currentQuestion = buildEcoparkQuizQuestion(quizState.category);
+      }
+      const q = quizState.currentQuestion;
+      const hasAnswered = quizState.selectedIndex !== null;
+
+      const filterTabs = [
+        { id: "all", label: "All Topics" },
+        { id: "fact", label: "Facts" },
+        { id: "description", label: "Traits" },
+        { id: "habitat", label: "Habitats" },
+        { id: "conservation", label: "IUCN / DAO" },
+        { id: "taxonomy", label: "Family & Uses" }
+      ];
+
+      const body = `
+        <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-2xl border border-neutral-200/80 text-[11px]">
+          <div class="flex items-center gap-3 font-mono font-bold">
+            <span class="text-sf-dark">SCORE: ${quizState.score}/${quizState.answered}</span>
+            <span class="text-sf-mid">STREAK: ${quizState.streak}</span>
+          </div>
+          <button onclick="resetQuizSession()" class="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500 hover:text-sf-dark">
+            Reset
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${filterTabs.map(tab => `
+            <button onclick="setQuizCategory('${tab.id}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 transition ${
+              quizState.category === tab.id
+                ? "bg-sf-dark text-white"
+                : "bg-white text-neutral-600 border border-neutral-200 hover:border-sf-mid"
+            }">
+              ${tab.label}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="p-4 rounded-2xl bg-sf-dark text-white space-y-1.5 shadow-sm">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-sf-light block">${escapeHtml(q.categoryLabel)}</span>
+          <p class="text-xs leading-relaxed text-white/95">${escapeHtml(q.clueText)}</p>
+        </div>
+
+        <p class="text-xs font-extrabold text-sf-black">${escapeHtml(q.questionText)}</p>
+
+        <div class="space-y-2">
+          ${q.options.map((opt, idx) => {
+            let cardStyle = "bg-white hover:bg-sf-tint border-neutral-200";
+            let badgeHtml = "";
+
+            if (hasAnswered) {
+              if (opt.isCorrect) {
+                cardStyle = "bg-sf-tint border-sf-mid ring-2 ring-sf-mid/30";
+                badgeHtml = `<span class="text-[10px] font-mono font-extrabold text-sf-dark uppercase">Correct</span>`;
+              } else if (idx === quizState.selectedIndex) {
+                cardStyle = "bg-red-50 border-red-300";
+                badgeHtml = `<span class="text-[10px] font-mono font-extrabold text-red-700 uppercase">Your Pick</span>`;
+              } else {
+                cardStyle = "bg-white/60 border-neutral-200 opacity-60";
+              }
+            }
+
+            return `
+              <button onclick="selectQuizOption(${idx})" ${hasAnswered ? "disabled" : ""} class="w-full text-left p-3.5 rounded-2xl border transition flex items-center justify-between gap-2 ${cardStyle}">
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold text-sf-black">${escapeHtml(opt.title)}</p>
+                  <p class="text-[11px] italic text-neutral-500 mt-0.5">${escapeHtml(opt.subtitle)}</p>
+                </div>
+                ${badgeHtml}
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        ${hasAnswered ? `
+          <div class="p-3.5 rounded-2xl bg-white border border-sf-mid/30 space-y-2.5">
+            <p class="text-xs text-neutral-700 leading-relaxed">${escapeHtml(q.explanation)}</p>
+            <div class="flex items-center gap-2">
+              <button onclick="closeUniversalModal(); openTreeStorySheet('${escapeHtml(q.tree.id)}')" class="flex-1 py-2.5 px-3 rounded-xl bg-sf-tint hover:bg-sf-light/40 text-sf-dark font-extrabold text-xs transition">
+                Inspect ${escapeHtml(q.tree.id)}
+              </button>
+              <button onclick="nextEcoparkQuizQuestion()" class="flex-1 py-2.5 px-3 rounded-xl bg-sf-dark hover:bg-sf-mid text-white font-extrabold text-xs transition">
+                Next Question &rarr;
+              </button>
+            </div>
+          </div>
+        ` : ""}
+      `;
+
+      openUniversalModal("CSU ECOPARK CHALLENGE", `Botanical Knowledge Quiz (${TREES_DB.length} Species)`, body);
+    }
+
+    /* ---------------------------------------------------------
+       10. EXPLORE FEATURES, OFFLINE LIBRARY & QUICK SEARCH MODALS
        --------------------------------------------------------- */
     function openUniversalModal(subtitle, title, bodyHtml) {
       document.getElementById('umodal-subtitle').textContent = subtitle;
@@ -2107,10 +2900,10 @@
 
     function openQuickSearchModal() {
       const body = `
-        <input id="modal-quick-search-input" type="text" oninput="filterQuickSearchList()" placeholder="Search 39 species by name, family, or SF-ID..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-neutral-200 text-xs font-medium focus:outline-none focus:border-sf-mid" />
+        <input id="modal-quick-search-input" type="text" oninput="filterQuickSearchList()" placeholder="Search ${TREES_DB.length} species by name, family, or SF-ID..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-neutral-200 text-xs font-medium focus:outline-none focus:border-sf-mid" />
         <div id="modal-quick-search-results" class="space-y-2 pt-1"></div>
       `;
-      openUniversalModal('BOTANICAL SEARCH', 'Find a Tree Species (39)', body);
+      openUniversalModal('BOTANICAL SEARCH', `Find a Tree Species (${TREES_DB.length})`, body);
       filterQuickSearchList();
     }
 
@@ -2124,13 +2917,13 @@
       );
 
       box.innerHTML = matches.map(t => `
-        <div onclick="closeUniversalModal(); logTreeActivity('${t.id}', 'Searched'); openTreeStorySheet('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200/80 hover:border-sf-mid flex items-center justify-between gap-2 cursor-pointer">
+        <div onclick="closeUniversalModal(); logTreeActivity('${escapeHtml(t.id)}', 'Searched'); openTreeStorySheet('${escapeHtml(t.id)}')" class="bg-white rounded-2xl p-3 border border-neutral-200/80 hover:border-sf-mid flex items-center justify-between gap-2 cursor-pointer">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-sf-tint text-sf-dark">${t.id}</span>
-              <h4 class="text-xs font-extrabold text-sf-black truncate">${t.commonName}</h4>
+              <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-sf-tint text-sf-dark">${escapeHtml(t.id)}</span>
+              <h4 class="text-xs font-extrabold text-sf-black truncate">${escapeHtml(t.commonName)}</h4>
             </div>
-            <p class="text-[11px] italic text-neutral-500 truncate mt-0.5">${t.scientificName} &bull; ${t.family}</p>
+            <p class="text-[11px] italic text-neutral-500 truncate mt-0.5">${escapeHtml(t.scientificName)} &bull; ${escapeHtml(t.family)}</p>
           </div>
           <span class="text-[10px] font-bold text-sf-mid shrink-0">View &rarr;</span>
         </div>
@@ -2140,25 +2933,25 @@
     function openOfflineLibraryModal() {
       const body = `
         <div class="p-3 rounded-2xl bg-sf-tint text-sf-dark text-xs font-semibold flex items-center justify-between">
-          <span>All 39 species cached offline for zero-signal trails</span>
+          <span>All ${TREES_DB.length} CSU Ecopark species cached offline</span>
           <span class="font-mono font-extrabold">100% READY</span>
         </div>
         <div class="space-y-2">
           ${TREES_DB.map(t => `
-            <div onclick="closeUniversalModal(); openTreeStorySheet('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200/80 hover:border-sf-mid flex items-center justify-between gap-2 cursor-pointer">
+            <div onclick="closeUniversalModal(); openTreeStorySheet('${escapeHtml(t.id)}')" class="bg-white rounded-2xl p-3 border border-neutral-200/80 hover:border-sf-mid flex items-center justify-between gap-2 cursor-pointer">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-sf-dark text-white">${t.id}</span>
-                  <h4 class="text-xs font-extrabold text-sf-black truncate">${t.commonName}</h4>
+                  <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-sf-dark text-white">${escapeHtml(t.id)}</span>
+                  <h4 class="text-xs font-extrabold text-sf-black truncate">${escapeHtml(t.commonName)}</h4>
                 </div>
-                <p class="text-[11px] italic text-neutral-500 truncate mt-0.5">${t.scientificName} &bull; ${t.status}</p>
+                <p class="text-[11px] italic text-neutral-500 truncate mt-0.5">${escapeHtml(t.scientificName)} &bull; ${escapeHtml(t.status)}</p>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${getStatusBadgeClasses(t.iucn)}">${t.iucn}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${getStatusBadgeClasses(t.iucn)}">${escapeHtml(t.iucn)}</span>
             </div>
           `).join('')}
         </div>
       `;
-      openUniversalModal('OFFLINE FIELD CACHE', 'Offline Botanical Library (39)', body);
+      openUniversalModal('OFFLINE FIELD CACHE', `CSU Ecopark Library (${TREES_DB.length})`, body);
     }
 
     function startAudioGuideForTree(treeId) {
@@ -2176,16 +2969,6 @@
       }
     }
 
-    function answerQuizQuestion(isCorrect, correctName) {
-      if (isCorrect) {
-        playScanSuccessChime();
-        showToast(`Correct! That is ${correctName}!`);
-      } else {
-        showToast(`Not quite — the right answer is ${correctName}.`);
-      }
-      setTimeout(() => openExploreFeatureModal('quiz'), 900);
-    }
-
     function submitExploreReport(event) {
       event.preventDefault();
       closeUniversalModal();
@@ -2200,17 +2983,17 @@
 
         const body = `
           <div class="rounded-2xl bg-gradient-to-br from-[#0F512E] to-[#082D19] p-4 text-white space-y-2">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-sf-light">ECOPARK HERITAGE LOOP • 1.4 KM</span>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-sf-light">CSU ECOPARK HERITAGE LOOP • 1.4 KM</span>
             <p class="text-xs text-white/85">Tap any tagged station along the trail to inspect its tree profile.</p>
           </div>
           <div class="space-y-2">
             ${stops.map((t, idx) => `
-              <div onclick="closeUniversalModal(); openTreeStorySheet('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200 flex items-center justify-between cursor-pointer hover:border-sf-mid">
+              <div onclick="closeUniversalModal(); openTreeStorySheet('${escapeHtml(t.id)}')" class="bg-white rounded-2xl p-3 border border-neutral-200 flex items-center justify-between cursor-pointer hover:border-sf-mid">
                 <div class="flex items-center gap-3">
                   <span class="w-7 h-7 rounded-full bg-sf-dark text-white font-mono text-xs font-extrabold flex items-center justify-center">${idx + 1}</span>
                   <div>
-                    <h4 class="text-xs font-extrabold text-sf-black">${t.commonName} <span class="font-mono text-sf-mid">(${t.id})</span></h4>
-                    <p class="text-[11px] italic text-neutral-500">${t.scientificName}</p>
+                    <h4 class="text-xs font-extrabold text-sf-black">${escapeHtml(t.commonName)} <span class="font-mono text-sf-mid">(${escapeHtml(t.id)})</span></h4>
+                    <p class="text-[11px] italic text-neutral-500">${escapeHtml(t.scientificName)}</p>
                   </div>
                 </div>
                 <span class="text-xs font-bold text-sf-dark">&rarr;</span>
@@ -2239,10 +3022,10 @@
           <h4 class="text-xs font-extrabold text-sf-black pt-1">Saved Trees (${savedList.length})</h4>
           <div class="space-y-2">
             ${savedList.length ? savedList.map(t => `
-              <div onclick="closeUniversalModal(); openTreeStorySheet('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200 flex items-center justify-between cursor-pointer">
+              <div onclick="closeUniversalModal(); openTreeStorySheet('${escapeHtml(t.id)}')" class="bg-white rounded-2xl p-3 border border-neutral-200 flex items-center justify-between cursor-pointer">
                 <div>
-                  <h5 class="text-xs font-extrabold text-sf-black">${t.commonName} (${t.id})</h5>
-                  <p class="text-[11px] italic text-neutral-500">${t.scientificName}</p>
+                  <h5 class="text-xs font-extrabold text-sf-black">${escapeHtml(t.commonName)} (${escapeHtml(t.id)})</h5>
+                  <p class="text-[11px] italic text-neutral-500">${escapeHtml(t.scientificName)}</p>
                 </div>
                 <span class="text-xs font-bold text-sf-mid">Open</span>
               </div>
@@ -2251,26 +3034,9 @@
         `;
         openUniversalModal('BADGES & BOOKMARKS', 'My Botanical Collection', body);
       } else if (feature === 'quiz') {
-        const shuffled = [...TREES_DB].sort(() => 0.5 - Math.random());
-        const target = shuffled[0];
-        const choices = [target, shuffled[1], shuffled[2]].sort(() => 0.5 - Math.random());
-
-        const body = `
-          <div class="p-4 rounded-2xl bg-sf-dark text-white space-y-2">
-            <span class="text-[10px] font-mono uppercase text-sf-light">BOTANICAL CLUE</span>
-            <p class="text-xs leading-relaxed">${target.fact}</p>
-          </div>
-          <p class="text-xs font-extrabold text-sf-black">Which tree species matches this story?</p>
-          <div class="space-y-2">
-            ${choices.map(c => `
-              <button onclick="answerQuizQuestion(${c.id === target.id}, '${target.commonName.replace(/'/g, "\\'")}')" class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sf-tint border border-neutral-200 transition">
-                <p class="text-xs font-extrabold text-sf-black">${c.commonName}</p>
-                <p class="text-[11px] italic text-neutral-500">${c.scientificName}</p>
-              </button>
-            `).join('')}
-          </div>
-        `;
-        openUniversalModal('BOTANICAL CHALLENGE', 'Tree Knowledge Quiz', body);
+        quizState.selectedIndex = null;
+        quizState.currentQuestion = buildEcoparkQuizQuestion(quizState.category);
+        renderEcoparkQuizModal();
       } else if (feature === 'audio') {
         const featuredAudio = ['SF-01', 'SF-32', 'SF-20', 'SF-26', 'SF-10', 'SF-21']
           .map(id => TREES_DB.find(t => t.id === id))
@@ -2280,10 +3046,10 @@
           <p class="text-xs text-neutral-600">Tap any species below to listen to its narrated botanical field story.</p>
           <div class="space-y-2">
             ${featuredAudio.map(t => `
-              <div onclick="startAudioGuideForTree('${t.id}')" class="bg-white rounded-2xl p-3 border border-neutral-200 hover:border-sf-mid flex items-center justify-between cursor-pointer">
+              <div onclick="startAudioGuideForTree('${escapeHtml(t.id)}')" class="bg-white rounded-2xl p-3 border border-neutral-200 hover:border-sf-mid flex items-center justify-between cursor-pointer">
                 <div>
-                  <h4 class="text-xs font-extrabold text-sf-black">${t.commonName} (${t.id})</h4>
-                  <p class="text-[11px] italic text-neutral-500">${t.scientificName}</p>
+                  <h4 class="text-xs font-extrabold text-sf-black">${escapeHtml(t.commonName)} (${escapeHtml(t.id)})</h4>
+                  <p class="text-[11px] italic text-neutral-500">${escapeHtml(t.scientificName)}</p>
                 </div>
                 <span class="px-3 py-1.5 rounded-xl bg-sf-tint text-sf-dark font-extrabold text-[11px]">&#9654; Play</span>
               </div>
@@ -2320,7 +3086,7 @@
     }
 
     /* ---------------------------------------------------------
-       10. INITIALIZE APPLICATION ON LOAD
+       11. INITIALIZE APPLICATION ON LOAD
        --------------------------------------------------------- */
     function initScaniFloraApp() {
       updateAllCounters();
@@ -2337,4 +3103,4 @@
     }
   </script>
 </body>
-</html>
+</html>   
